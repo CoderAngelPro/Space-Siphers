@@ -5,15 +5,20 @@
 [ext_resource type="Script" uid="uid://b7ynupi6bh3kr" path="res://Scene_Folders/Main_Game/ss_game.gd" id="3_script"]
 [ext_resource type="PackedScene" uid="uid://6itb4c4x2xvj" path="res://Scene_Folders/Arena/arena.tscn" id="4_yc37x"]
 
+[ext_resource type="Script" path="res://Scene_Folders/Main_Game/ss_hud.gd" id="5_hud"]
+[ext_resource type="Texture2D" path="res://ImageLibrary/Weapons/gun.png" id="6_gun"]
+
 [node name="Game_Scene" type="Node2D" unique_id=1624846081]
 script = ExtResource("3_script")
 
-[node name="Arena" parent="." unique_id=974625192 instance=ExtResource("4_yc37x")]
-
 [node name="SS_Player_Node" parent="." unique_id=1711095486 instance=ExtResource("1_player")]
+position = Vector2(-407, 236)
+
+[node name="Arena" parent="." unique_id=974625192 instance=ExtResource("4_yc37x")]
 
 [node name="SS_Enemies" parent="." unique_id=464861520 instance=ExtResource("2_enemies")]
 position = Vector2(157, -298)
+
 [node name="HUD" type="CanvasLayer" parent="." unique_id=110301836]
 
 [node name="Controls" type="Label" parent="HUD" unique_id=1380054230]
@@ -25,4 +30,25 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 18
-text = "WASD  Move     /     Esc  Main menu"
+text = "WASD  Move     /     Q/E  Switch weapon     /     Esc  Main menu"
+
+[node name="Status" type="Control" parent="HUD"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 464.0
+offset_right = 416.0
+offset_bottom = 704.0
+mouse_filter = 2
+script = ExtResource("5_hud")
+
+[node name="WeaponIcon" type="TextureRect" parent="HUD/Status"]
+texture_filter = 2
+layout_mode = 0
+offset_left = 34.4
+offset_top = 47.2
+offset_right = 190.4
+offset_bottom = 180.0
+mouse_filter = 2
+texture = ExtResource("6_gun")
+expand_mode = 1
+stretch_mode = 5

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://s2de76gh1llc"]
 
-[ext_resource type="Script" uid="uid://c2pg1iljp4bge" path="res://bullet.gd" id="1_svqoe"]
+[ext_resource type="Script" uid="uid://c2pg1iljp4bge" path="res://Scene_Folders/Main_Game/SS_Player_Weapon/bullet.gd" id="1_svqoe"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_6qds3"]
 

@@ -1,5 +1,9 @@
 extends CharacterBody2D
 
+signal health_changed(current: int, maximum: int)
+signal experience_changed(current: int, maximum: int)
+signal weapon_changed(active_weapon: Node2D)
+
 @onready var weapons: Node2D = $Weapons2D
 
 @onready var player_sprite: Sprite2D = $Sprite2D
@@ -18,10 +22,29 @@ var player_atk_timer: float
 var goopy_slow_time_left: float = 0.0
 
 var is_alive: bool = true
+var player_experience: int = 0
+var experience_to_next_level: int = 100
+var player_level: int = 1
+var active_weapon_index: int = 0
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	player_current_health = player_max_health
+	health_changed.emit(player_current_health, player_max_health)
+	experience_changed.emit(player_experience, experience_to_next_level)
+	_select_weapon(active_weapon_index)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not is_alive or event.is_echo():
+		return
+	if event.is_action_pressed("player_weapon_previous"):
+		cycle_weapons(-1)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("player_weapon_next"):
+		cycle_weapons(1)
+		get_viewport().set_input_as_handled()
+
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
@@ -44,30 +67,45 @@ func _physics_process(delta: float) -> void:
 		rotation = velocity.angle()
 
 func take_damage(amount: int) -> void:
-	#if player_current_health <= 0 or amount <= 0:
-	#	return
 	if not is_alive or amount <= 0:
 		return
 
 	player_current_health = maxi(player_current_health - amount, 0)
+	is_alive = player_current_health > 0
+	health_changed.emit(player_current_health, player_max_health)
 
-	if player_current_health == 0:
-		is_alive = false
-		
+	if not is_alive:
 		player_sprite.hide()
 		player_collision_box.set_deferred("disabled", true)
 		velocity = Vector2.ZERO
 		set_physics_process(false)
 		set_process_unhandled_input(false)
 		
-		weapons.process_mode = Node.PROCESS_MODE_DISABLED
-
+		weapons.hide()
 		weapons.process_mode = Node.PROCESS_MODE_DISABLED
 		return
 	flash_hit()
+
+
+func heal(amount: int) -> void:
+	if not is_alive or amount <= 0:
+		return
+	player_current_health = mini(player_current_health + amount, player_max_health)
+	health_changed.emit(player_current_health, player_max_health)
+
+
+func add_experience(amount: int) -> void:
+	if not is_alive or amount <= 0:
+		return
+	player_experience += amount
+	while player_experience >= experience_to_next_level:
+		player_experience -= experience_to_next_level
+		player_level += 1
+	experience_changed.emit(player_experience, experience_to_next_level)
 	
 func goopy_slowdown_effect() -> void:
-	goopy_slow_time_left = 3.0
+	if is_alive:
+		goopy_slow_time_left = 3.0
 
 func flash_hit() -> void:
 
@@ -89,5 +127,30 @@ func add_weapon(weapon_scene: PackedScene) -> void:
 	if weapon_scene == null:
 		return
 
-	var weapon := weapon_scene.instantiate()
+	var weapon: Node2D = weapon_scene.instantiate() as Node2D
 	weapons.add_child(weapon)
+	_select_weapon(active_weapon_index)
+
+
+func get_active_weapon() -> Node2D:
+	if weapons.get_child_count() == 0:
+		return null
+	return weapons.get_child(active_weapon_index) as Node2D
+
+
+func cycle_weapons(direction: int) -> void:
+	if not is_alive or weapons.get_child_count() == 0:
+		return
+	_select_weapon(wrapi(active_weapon_index + direction, 0, weapons.get_child_count()))
+
+
+func _select_weapon(index: int) -> void:
+	if weapons.get_child_count() == 0:
+		return
+	active_weapon_index = index
+	for child_index in weapons.get_child_count():
+		var weapon: Node2D = weapons.get_child(child_index) as Node2D
+		var selected: bool = child_index == active_weapon_index
+		weapon.visible = selected
+		weapon.process_mode = Node.PROCESS_MODE_INHERIT if selected else Node.PROCESS_MODE_DISABLED
+	weapon_changed.emit(get_active_weapon())

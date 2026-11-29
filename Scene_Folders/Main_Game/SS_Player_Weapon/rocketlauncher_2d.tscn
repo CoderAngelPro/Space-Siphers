@@ -2,9 +2,12 @@
 
 [ext_resource type="Script" uid="uid://dosw2je2q8wq5" path="res://Scene_Folders/Main_Game/SS_Player_Weapon/turret.gd" id="1_62jjs"]
 [ext_resource type="PackedScene" uid="uid://b0fel0tir3u4s" path="res://Scene_Folders/Main_Game/SS_Player_Weapon/rocket_2d.tscn" id="2_62jjs"]
+[ext_resource type="Texture2D" path="res://ImageLibrary/Weapons/rocket.svg" id="3_icon"]
 
 [node name="Turret2D" type="Node2D" unique_id=2108656172]
 script = ExtResource("1_62jjs")
+weapon_name = "Rocket Launcher"
+weapon_icon = ExtResource("3_icon")
 weapon_type = 2
 spread_angle_degrees = 0.0
 bullet_scene = ExtResource("2_62jjs")

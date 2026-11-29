@@ -1,14 +1,65 @@
 [gd_scene format=3 uid="uid://6itb4c4x2xvj"]
 
-[ext_resource type="Script" uid="uid://d2u13ek622j13" path="res://Scene_Folders/Arena/arena.gd" id="1_mdusd"]
+[ext_resource type="Texture2D" uid="uid://dhlhuvflaqhru" path="res://Scene_Folders/Main_Game/main_background.png" id="1_background"]
 
-[node name="Arena" type="Node2D" unique_id=974625192]
-script = ExtResource("1_mdusd")
+[sub_resource type="WorldBoundaryShape2D" id="Boundary_left"]
+normal = Vector2(1, 0)
+distance = -4000.0
 
-[node name="Background" type="ColorRect" parent="." unique_id=923456366]
-visibility_layer = 512
+[sub_resource type="WorldBoundaryShape2D" id="Boundary_right"]
+normal = Vector2(-1, 0)
+distance = -4000.0
+
+[sub_resource type="WorldBoundaryShape2D" id="Boundary_top"]
+normal = Vector2(0, 1)
+distance = -4000.0
+
+[sub_resource type="WorldBoundaryShape2D" id="Boundary_bottom"]
+distance = -4000.0
+
+[node name="Arena" type="StaticBody2D" unique_id=974625192]
+collision_layer = 13
+collision_mask = 0
+
+[node name="Background" type="TextureRect" parent="." unique_id=923456366]
+z_index = -1
+texture_filter = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
 offset_left = -4000.0
-offset_top = -4000.0
 offset_right = 4000.0
-offset_bottom = 4000.0
-color = Color(0.043137256, 0.0627451, 0.1254902, 1)
+offset_bottom = 3285.0
+grow_horizontal = 2
+mouse_filter = 2
+texture = ExtResource("1_background")
+expand_mode = 1
+flip_v = true
+
+[node name="Background2" type="TextureRect" parent="." unique_id=348183484]
+z_index = -1
+texture_filter = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -4000.0
+offset_top = -3463.0
+offset_right = 4000.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("1_background")
+expand_mode = 1
+
+[node name="Left" type="CollisionShape2D" parent="." unique_id=879013798]
+shape = SubResource("Boundary_left")
+
+[node name="Right" type="CollisionShape2D" parent="." unique_id=387405604]
+shape = SubResource("Boundary_right")
+
+[node name="Top" type="CollisionShape2D" parent="." unique_id=1686682079]
+shape = SubResource("Boundary_top")
+
+[node name="Bottom" type="CollisionShape2D" parent="." unique_id=863305543]
+shape = SubResource("Boundary_bottom")

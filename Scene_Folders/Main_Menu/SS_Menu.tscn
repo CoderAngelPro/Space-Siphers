@@ -1,21 +1,8 @@
 [gd_scene format=3 uid="uid://t0gg42xeit3w"]
 
 [ext_resource type="Script" uid="uid://baadurboj1nc3" path="res://Scene_Folders/Main_Menu/ss_menu.gd" id="1_menu"]
-[ext_resource type="Texture2D" uid="uid://8ciqdyghrnfo" path="res://Scene_Folders/Main_Game/ss_title_name.png" id="2_y7rkq"]
-
-[sub_resource type="StyleBoxFlat" id="Style_panel"]
-bg_color = Color(0.035, 0.07, 0.13, 0.96)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.19, 0.38, 0.46, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-shadow_color = Color(0, 0, 0, 0.4)
-shadow_size = 24
+[ext_resource type="Texture2D" uid="uid://boa78rvsmxs8a" path="res://ImageLibrary/Player_Ship/Background.jpg" id="2_background"]
+[ext_resource type="Texture2D" uid="uid://8ciqdyghrnfo" path="res://Scene_Folders/Main_Game/ss_title_name.png" id="3_title"]
 
 [sub_resource type="StyleBoxFlat" id="Style_focus"]
 bg_color = Color(0, 0, 0, 0)
@@ -23,77 +10,114 @@ border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.85, 0.98, 1, 1)
+border_color = Color(0.64, 0.94, 1, 1)
 corner_radius_top_left = 8
 corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
-expand_margin_left = 4.0
-expand_margin_top = 4.0
-expand_margin_right = 4.0
-expand_margin_bottom = 4.0
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
 
 [sub_resource type="StyleBoxFlat" id="Style_hover"]
-content_margin_left = 24.0
+content_margin_left = 22.0
 content_margin_top = 12.0
-content_margin_right = 24.0
+content_margin_right = 22.0
 content_margin_bottom = 12.0
-bg_color = Color(0.12, 0.27, 0.34, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.44, 0.85, 0.85, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="Style_button"]
-content_margin_left = 24.0
-content_margin_top = 12.0
-content_margin_right = 24.0
-content_margin_bottom = 12.0
-bg_color = Color(0.07, 0.14, 0.22, 1)
+bg_color = Color(0.12, 0.16, 0.3, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
-border_color = Color(0.24, 0.43, 0.51, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+border_color = Color(0.43, 0.82, 0.91, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="Style_button"]
+content_margin_left = 22.0
+content_margin_top = 12.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+bg_color = Color(0.045, 0.065, 0.15, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.28, 0.4, 0.59, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxLine" id="Style_separator"]
+color = Color(0.35, 0.48, 0.7, 0.35)
+
+[sub_resource type="StyleBoxFlat" id="Style_panel"]
+bg_color = Color(0.035, 0.043, 0.105, 0.98)
+border_width_left = 1
+border_width_top = 2
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.32, 0.49, 0.65, 0.9)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+shadow_color = Color(0.004, 0.008, 0.03, 0.65)
+shadow_size = 24
 
 [sub_resource type="Theme" id="Theme_menu"]
-default_font_size = 20
-AcceptDialog/styles/panel = SubResource("Style_panel")
-Button/colors/font_color = Color(0.88, 0.96, 1, 1)
+default_font_size = 18
+Button/colors/font_color = Color(0.9, 0.95, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
 Button/styles/focus = SubResource("Style_focus")
 Button/styles/hover = SubResource("Style_hover")
 Button/styles/normal = SubResource("Style_button")
 Button/styles/pressed = SubResource("Style_hover")
-Label/colors/font_color = Color(0.88, 0.96, 1, 1)
-
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_8ms2w"]
+CheckButton/colors/font_color = Color(0.9, 0.95, 1, 1)
+CheckButton/styles/focus = SubResource("Style_focus")
+HSeparator/styles/separator = SubResource("Style_separator")
+Label/colors/font_color = Color(0.9, 0.95, 1, 1)
+Label/colors/font_shadow_color = Color(0.015, 0.02, 0.05, 0.8)
+Label/constants/shadow_offset_y = 2
+PanelContainer/styles/panel = SubResource("Style_panel")
+PopupMenu/colors/font_color = Color(0.9, 0.95, 1, 1)
+PopupMenu/colors/font_hover_color = Color(1, 0.85, 0.55, 1)
+PopupMenu/constants/v_separation = 16
+PopupMenu/styles/hover = SubResource("Style_hover")
+PopupMenu/styles/panel = SubResource("Style_panel")
 
 [sub_resource type="StyleBoxFlat" id="Style_play"]
+content_margin_left = 22.0
 content_margin_top = 12.0
+content_margin_right = 22.0
 content_margin_bottom = 12.0
-bg_color = Color(0.95, 0.73, 0.36, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+bg_color = Color(1, 0.78, 0.4, 1)
+border_width_bottom = 3
+border_color = Color(0.65, 0.36, 0.15, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(1, 0.65, 0.22, 0.14)
+shadow_size = 12
 
 [sub_resource type="StyleBoxFlat" id="Style_play_hover"]
+content_margin_left = 22.0
 content_margin_top = 12.0
+content_margin_right = 22.0
 content_margin_bottom = 12.0
-bg_color = Color(1, 0.85, 0.56, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
+bg_color = Color(1, 0.88, 0.61, 1)
+border_width_bottom = 3
+border_color = Color(0.8, 0.49, 0.21, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [node name="SS_Menu" type="Control" unique_id=1659776466]
 layout_mode = 3
@@ -105,7 +129,8 @@ grow_vertical = 2
 theme = SubResource("Theme_menu")
 script = ExtResource("1_menu")
 
-[node name="Starfield" type="Control" parent="." unique_id=77126344]
+[node name="Background" type="TextureRect" parent="." unique_id=59764012]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -113,9 +138,98 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("2_background")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="Center" type="CenterContainer" parent="." unique_id=1698045216]
-material = SubResource("CanvasItemMaterial_8ms2w")
+[node name="BackdropTint" type="ColorRect" parent="." unique_id=1020049684]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.015, 0.02, 0.07, 0.24)
+
+[node name="MenuScroll" type="ScrollContainer" parent="." unique_id=1993238228]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 60.0
+offset_right = -24.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Center" type="CenterContainer" parent="MenuScroll" unique_id=1056246286]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Content" type="VBoxContainer" parent="MenuScroll/Center" unique_id=171421057]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(620, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TitleArt" type="TextureRect" parent="MenuScroll/Center/Content" unique_id=1821666337]
+unique_name_in_owner = true
+texture_filter = 4
+custom_minimum_size = Vector2(0, 208)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("3_title")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ButtonCenter" type="CenterContainer" parent="MenuScroll/Center/Content" unique_id=431308318]
+layout_mode = 2
+
+[node name="Actions" type="VBoxContainer" parent="MenuScroll/Center/Content/ButtonCenter" unique_id=1079077733]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PlayButton" type="Button" parent="MenuScroll/Center/Content/ButtonCenter/Actions" unique_id=452384472]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.07, 0.045, 0.1, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.045, 0.1, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.045, 0.1, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.045, 0.1, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("Style_play")
+theme_override_styles/pressed = SubResource("Style_play_hover")
+theme_override_styles/hover = SubResource("Style_play_hover")
+text = "Play"
+
+[node name="SettingsButton" type="Button" parent="MenuScroll/Center/Content/ButtonCenter/Actions" unique_id=1986776777]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="MenuScroll/Center/Content/ButtonCenter/Actions" unique_id=632763290]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+text = "Quit"
+
+[node name="SettingsWindow" type="Control" parent="." unique_id=1820406813]
+unique_name_in_owner = true
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -123,117 +237,94 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="MenuPanel" type="PanelContainer" parent="Center" unique_id=1289539570]
-custom_minimum_size = Vector2(580, 0)
-layout_mode = 2
-theme_override_styles/panel = SubResource("Style_panel")
+[node name="SettingsPanel" type="PanelContainer" parent="SettingsWindow" unique_id=884437385]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -276.0
+offset_right = 260.0
+offset_bottom = 276.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Padding" type="MarginContainer" parent="Center/MenuPanel" unique_id=576985491]
+[node name="Padding" type="MarginContainer" parent="SettingsWindow/SettingsPanel" unique_id=710359378]
 layout_mode = 2
-theme_override_constants/margin_left = 48
-theme_override_constants/margin_top = 36
-theme_override_constants/margin_right = 48
-theme_override_constants/margin_bottom = 32
+localize_numeral_system = false
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
 
-[node name="Content" type="VBoxContainer" parent="Center/MenuPanel/Padding" unique_id=171421057]
+[node name="Layout" type="VBoxContainer" parent="SettingsWindow/SettingsPanel/Padding" unique_id=765501470]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="TextureRect" type="TextureRect" parent="Center/MenuPanel/Padding/Content" unique_id=1821666337]
+[node name="Heading" type="Label" parent="SettingsWindow/SettingsPanel/Padding/Layout" unique_id=1691943443]
 layout_mode = 2
-texture = ExtResource("2_y7rkq")
-expand_mode = 5
+theme_override_font_sizes/font_size = 30
+text = "Settings"
 
-[node name="PlayButton" type="Button" parent="Center/MenuPanel/Padding/Content" unique_id=452384472]
+[node name="OptionsScroll" type="ScrollContainer" parent="SettingsWindow/SettingsPanel/Padding/Layout"]
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Options" type="VBoxContainer" parent="SettingsWindow/SettingsPanel/Padding/Layout/OptionsScroll" unique_id=537431822]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="FullscreenToggle" type="CheckButton" parent="SettingsWindow/SettingsPanel/Padding/Layout/OptionsScroll/Options" unique_id=422658627]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 56)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 mouse_default_cursor_shape = 2
-theme_override_colors/font_color = Color(0.05, 0.09, 0.15, 1)
-theme_override_colors/font_focus_color = Color(0.05, 0.09, 0.15, 1)
-theme_override_colors/font_pressed_color = Color(0.05, 0.09, 0.15, 1)
-theme_override_colors/font_hover_color = Color(0.05, 0.09, 0.15, 1)
+text = "Fullscreen"
+
+[node name="DifficultyLabel" type="Label" parent="SettingsWindow/SettingsPanel/Padding/Layout/OptionsScroll/Options" unique_id=1322767476]
+layout_mode = 2
+text = "Difficulty"
+
+[node name="DifficultyOption" type="OptionButton" parent="SettingsWindow/SettingsPanel/Padding/Layout/OptionsScroll/Options" unique_id=326097585]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Easy   /   x1 HP"
+popup/item_0/id = 0
+popup/item_1/text = "Medium   /   x1.5 HP"
+popup/item_1/id = 1
+popup/item_2/text = "Hard   /   x2 HP"
+popup/item_2/id = 2
+
+[node name="Separator" type="HSeparator" parent="SettingsWindow/SettingsPanel/Padding/Layout" unique_id=1539535404]
+layout_mode = 2
+
+[node name="DoneButton" type="Button" parent="SettingsWindow/SettingsPanel/Padding/Layout" unique_id=1441281004]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(0.07, 0.045, 0.1, 1)
+theme_override_colors/font_focus_color = Color(0.07, 0.045, 0.1, 1)
+theme_override_colors/font_pressed_color = Color(0.07, 0.045, 0.1, 1)
+theme_override_colors/font_hover_color = Color(0.07, 0.045, 0.1, 1)
 theme_override_styles/normal = SubResource("Style_play")
 theme_override_styles/pressed = SubResource("Style_play_hover")
 theme_override_styles/hover = SubResource("Style_play_hover")
-text = "Play"
+text = "Done"
 
-[node name="SettingsButton" type="Button" parent="Center/MenuPanel/Padding/Content" unique_id=1986776777]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 52)
-layout_mode = 2
-mouse_default_cursor_shape = 2
-text = "Settings"
-
-[node name="QuitButton" type="Button" parent="Center/MenuPanel/Padding/Content" unique_id=632763290]
-layout_mode = 2
-mouse_default_cursor_shape = 2
-text = "Quit"
-
-[node name="Hint" type="Label" parent="Center/MenuPanel/Padding/Content" unique_id=630985421]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.6, 0.71, 0.79, 1)
-theme_override_font_sizes/font_size = 14
-text = "WASD to move / Esc to return to the menu"
-horizontal_alignment = 1
-
-[node name="SettingsWindow" type="AcceptDialog" parent="." unique_id=1375723252]
-oversampling_override = 1.0
-title = "Settings"
-position = Vector2i(0, 36)
-size = Vector2i(460, 300)
-unresizable = true
-popup_window = true
-min_size = Vector2i(460, 300)
-ok_button_text = "Done"
-
-[node name="Options" type="VBoxContainer" parent="SettingsWindow" unique_id=1824908288]
-offset_left = 1.0
-offset_top = 1.0
-offset_right = 459.0
-offset_bottom = 237.0
-theme_override_constants/separation = 18
-
-[node name="FullscreenToggle" type="CheckButton" parent="SettingsWindow/Options" unique_id=422658627]
-unique_name_in_owner = true
-layout_mode = 2
-toggle_mode = false
-text = "Fullscreen"
-flat = true
-text_overrun_behavior = 5
-autowrap_mode = 3
-autowrap_trim_flags = 192
-clip_text = true
-vertical_icon_alignment = 0
-
-[node name="Difficulty Level" type="HBoxContainer" parent="SettingsWindow/Options" unique_id=232530345]
-layout_mode = 2
-
-[node name="Label" type="Label" parent="SettingsWindow/Options/Difficulty Level" unique_id=2079017544]
-layout_mode = 2
-text = "Difficulty"
-vertical_alignment = 1
-
-[node name="OptionButton" type="OptionButton" parent="SettingsWindow/Options/Difficulty Level" unique_id=326097585]
-layout_mode = 2
-toggle_mode = false
-button_mask = 0
-shortcut_feedback = false
-shortcut_in_tooltip = false
-alignment = 1
-autowrap_mode = 3
-autowrap_trim_flags = 0
-icon_alignment = 1
-item_count = 3
-popup/item_0/text = "Easy"
-popup/item_0/id = 0
-popup/item_1/text = "Medium"
-popup/item_1/id = 1
-popup/item_2/text = "Hard"
-popup/item_2/id = 2
-
-[connection signal="pressed" from="Center/MenuPanel/Padding/Content/PlayButton" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="Center/MenuPanel/Padding/Content/SettingsButton" to="." method="_on_settings_pressed"]
-[connection signal="pressed" from="Center/MenuPanel/Padding/Content/QuitButton" to="." method="_on_quit_pressed"]
-[connection signal="visibility_changed" from="SettingsWindow" to="." method="_on_settings_visibility_changed"]
-[connection signal="toggled" from="SettingsWindow/Options/FullscreenToggle" to="." method="_on_fullscreen_toggled"]
+[connection signal="pressed" from="MenuScroll/Center/Content/ButtonCenter/Actions/PlayButton" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="MenuScroll/Center/Content/ButtonCenter/Actions/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="MenuScroll/Center/Content/ButtonCenter/Actions/QuitButton" to="." method="_on_quit_pressed"]
+[connection signal="toggled" from="SettingsWindow/SettingsPanel/Padding/Layout/OptionsScroll/Options/FullscreenToggle" to="." method="_on_fullscreen_toggled"]
+[connection signal="item_selected" from="SettingsWindow/SettingsPanel/Padding/Layout/OptionsScroll/Options/DifficultyOption" to="." method="_on_difficulty_selected"]
+[connection signal="pressed" from="SettingsWindow/SettingsPanel/Padding/Layout/DoneButton" to="." method="_on_settings_closed"]
