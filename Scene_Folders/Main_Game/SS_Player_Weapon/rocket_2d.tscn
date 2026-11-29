@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b0fel0tir3u4s"]
 
-[ext_resource type="Script" uid="uid://5g3f0eopbpdq" path="res://rocket.gd" id="1_6qqlu"]
+[ext_resource type="Script" uid="uid://5g3f0eopbpdq" path="res://Scene_Folders/Main_Game/SS_Player_Weapon/rocket.gd" id="1_6qqlu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xk8p7"]
 size = Vector2(16, 6)

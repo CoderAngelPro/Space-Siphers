@@ -61,8 +61,6 @@ func take_damage(amount: int) -> void:
 		set_process_unhandled_input(false)
 		
 		weapons.process_mode = Node.PROCESS_MODE_DISABLED
-
-		weapons.process_mode = Node.PROCESS_MODE_DISABLED
 		return
 	flash_hit()
 	

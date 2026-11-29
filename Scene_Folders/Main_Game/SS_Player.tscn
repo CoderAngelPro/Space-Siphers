@@ -34,5 +34,6 @@ weapon_type = 2
 [node name="Shotgun2D" parent="Weapons2D" unique_id=688299161 instance=ExtResource("4_f02as")]
 process_mode = 4
 visible = false
+damage = 20
 
 [node name="RocketLauncher2D" parent="Weapons2D" unique_id=300218318 instance=ExtResource("5_a6n6l")]

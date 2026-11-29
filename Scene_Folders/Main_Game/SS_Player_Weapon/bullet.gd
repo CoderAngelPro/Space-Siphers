@@ -3,6 +3,7 @@ extends Area2D
 @export var speed: float = 700.0
 @export var lifetime: float = 2.0
 
+# Set by the firing weapon before this projectile enters the scene.
 var damage: int = 0
 var age: float = 0.0
 var has_hit: bool = false
