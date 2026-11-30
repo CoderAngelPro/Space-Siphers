@@ -15,7 +15,7 @@ script = ExtResource("1_kwd38")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1714763255]
 scale = Vector2(0.75, 0.75)
-polygon = PackedVector2Array(-238.22223, -53.333332, -247.11111, -5.3333335, -206.22223, 53.333332, -97.77778, 97.77778, 30.222223, 129.77779, 156.44444, 87.111115, 200.88889, 0, 161.77779, -97.77778, 65.77778, -163.55556, 0, -177.77779, -110.22222, -158.22223, -161.77779, -136.88889)
+polygon = PackedVector2Array(-193.77779, -39.11111, -197.33333, -7.111111, -181.33333, 48, -96, 94.22222, 87.111115, 142.22223, 200.88889, 113.77778, 263.1111, 14.222222, 181.33333, -128, 94.22222, -170.66667, 0, -156.44444, -76.44444, -154.66667, -126.22222, -104.88889)
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=392274131]
 scale = Vector2(0.5, 0.5)
@@ -26,7 +26,7 @@ scale = Vector2(0.75, 0.75)
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea (Area2D)" unique_id=1566636592]
-position = Vector2(-19.555557, -24.88889)
+position = Vector2(-12.444445, -26.66667)
 rotation = 1.5707964
 scale = Vector2(0.75, 0.75)
 shape = SubResource("CapsuleShape2D_t2nko")

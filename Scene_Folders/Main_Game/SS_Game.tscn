@@ -13,7 +13,11 @@
 [ext_resource type="Texture2D" uid="uid://hf5d7nxk5usa" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/warning_banner/frame_00.png" id="11_warning"]
 [ext_resource type="Texture2D" uid="uid://crjyqhjoanard" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/warning_banner/frame_01.png" id="12_warning"]
 [ext_resource type="Texture2D" uid="uid://cfl2bj8scrd50" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/warning_banner/frame_02.png" id="13_warning"]
+[ext_resource type="Texture2D" uid="uid://ctmnmcirc5bmr" path="res://ImageLibrary/Enemy_Basher/Enemy_Basher_Placeholder.png" id="14_4bqpt"]
 [ext_resource type="Texture2D" uid="uid://dais0oakruxsj" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/warning_banner/frame_03.png" id="14_warning"]
+[ext_resource type="Texture2D" uid="uid://b6j3cuc0qxoiq" path="res://ImageLibrary/Enemy_SpeedDemon/SpeedDemon_Temp.png" id="15_bmsti"]
+[ext_resource type="Texture2D" uid="uid://bqnawt46xj14p" path="res://ImageLibrary/Enemy_Goopy/ss_goopy.png" id="16_goopy"]
+[ext_resource type="Script" uid="uid://slovj0see0pn" path="res://Scene_Folders/Main_Game/enemy_indicators.gd" id="17_indicators"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_warning"]
 animations = [{
@@ -48,28 +52,60 @@ position = Vector2(157, -298)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=110301836]
 
-[node name="Controls" type="Label" parent="HUD" unique_id=1380054230]
-anchors_preset = 10
+[node name="EnemyIndicators" type="Control" parent="HUD" unique_id=175338008]
+layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
-offset_left = 24.0
-offset_top = 20.0
-offset_right = -24.0
-offset_bottom = 64.0
-theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
-theme_override_constants/shadow_offset_x = 2
-theme_override_constants/shadow_offset_y = 2
-theme_override_font_sizes/font_size = 14
-text = "WASD  Move     /     Q/E  Switch weapon     /     Esc  Main menu"
-autowrap_mode = 2
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("17_indicators")
+
+[node name="TextureRect" type="TextureRect" parent="HUD/EnemyIndicators" unique_id=1885426571]
+visible = false
+layout_mode = 0
+offset_left = 665.0
+offset_top = 754.0
+offset_right = 996.0
+offset_bottom = 963.0
+mouse_filter = 2
+texture = ExtResource("16_goopy")
+expand_mode = 1
+metadata/enemy_script = "res://Scene_Folders/Main_Game/SS_Enemies_Types/ss_enemy_goopy.gd"
+
+[node name="TextureRect2" type="TextureRect" parent="HUD/EnemyIndicators" unique_id=712280906]
+visible = false
+layout_mode = 0
+offset_left = 1056.0
+offset_top = 741.0
+offset_right = 1364.0
+offset_bottom = 970.0
+mouse_filter = 2
+texture = ExtResource("14_4bqpt")
+expand_mode = 1
+metadata/enemy_script = "res://Scene_Folders/Main_Game/SS_Enemies_Types/ss_enemy_basher.gd"
+
+[node name="TextureRect3" type="TextureRect" parent="HUD/EnemyIndicators" unique_id=1141987616]
+visible = false
+layout_mode = 0
+offset_left = 1406.0
+offset_top = 698.0
+offset_right = 1746.0
+offset_bottom = 990.0
+mouse_filter = 2
+texture = ExtResource("15_bmsti")
+expand_mode = 1
+metadata/enemy_script = "res://Scene_Folders/Main_Game/SS_Enemies_Types/ss_enemy_speed_demon.gd"
 
 [node name="Status" type="Control" parent="HUD" unique_id=992560322]
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
 offset_left = 16.0
-offset_top = 891.0
+offset_top = 895.0
 offset_right = 416.0
-offset_bottom = 1131.0
+offset_bottom = 1135.0
 mouse_filter = 2
 script = ExtResource("5_hud")
 
@@ -151,7 +187,7 @@ patch_margin_bottom = 2
 [node name="LowHealthWarning" type="AnimatedSprite2D" parent="HUD" unique_id=557862666]
 visible = false
 texture_filter = 1
-position = Vector2(998, 80)
+position = Vector2(778.5, 80)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_warning")
 

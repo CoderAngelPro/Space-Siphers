@@ -37,7 +37,7 @@ func _check_bar(bar: TextureProgressBar, fill_name: String) -> void:
 	_check(bar.min_value == 0.0 and bar.max_value == 100.0, "Bar uses percentage values")
 	if bar.texture_over != null:
 		var overlay: Image = bar.texture_over.get_image()
-		var center: Color = overlay.get_pixel(overlay.get_width() / 2, overlay.get_height() / 2)
+		var center: Color = overlay.get_pixel(floori(overlay.get_width() * 0.5), floori(overlay.get_height() * 0.5))
 		_check(center.a < 0.01, "Bar overlay leaves progress visible through its center")
 	var frame: NinePatchRect = bar.get_node_or_null("Frame") as NinePatchRect
 	_check(frame != null and not frame.draw_center and frame.texture.resource_path == SHMUP_UI + "bar_frame_medium.png", "Bar frame preserves its border without covering the progress fill")
