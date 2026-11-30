@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d243mbmuch78u"]
+
+[ext_resource type="Texture2D" uid="uid://d1c83rormugir" path="res://ImageLibrary/Enemy_Space_Carrier/ss_space_carrier_temp.png" id="1_1sx8h"]
+[ext_resource type="Script" uid="uid://c7h81ip6qokvi" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/Mothership/ss_enemy_mothership.gd" id="1_xnhqo"]
+
+[node name="SS_Mothership" type="CharacterBody2D" unique_id=316114120]
+scale = Vector2(1.5, 1.5)
+collision_layer = 2
+collision_mask = 4
+script = ExtResource("1_xnhqo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1158352349]
+position = Vector2(-6, -28)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("1_1sx8h")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1088859630]
+position = Vector2(1.3333334, 12)
+scale = Vector2(1.5, 1.5)
+polygon = PackedVector2Array(-42, 36, -16, 36, -9, 40, 6, 40, 40, 28, 48, 21, 47, 14, 36, -25, 22, -38, 8, -36, -35, -22, -47, -15, -47, -3, -47, 27)

@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://btuh2ws22bjjj"]
 
 [ext_resource type="PackedScene" uid="uid://qyx6u55x7ckd" path="res://Scene_Folders/Main_Game/SS_Player.tscn" id="1_player"]
-[ext_resource type="PackedScene" uid="uid://c4rqit886lcl7" path="res://Scene_Folders/Main_Game/SS_Enemies.tscn" id="2_enemies"]
 [ext_resource type="Script" uid="uid://b7ynupi6bh3kr" path="res://Scene_Folders/Main_Game/ss_game.gd" id="3_script"]
 [ext_resource type="PackedScene" uid="uid://6itb4c4x2xvj" path="res://Scene_Folders/Arena/arena.tscn" id="4_yc37x"]
 [ext_resource type="Script" uid="uid://vmr3oita0g1e" path="res://Scene_Folders/Main_Game/ss_hud.gd" id="5_hud"]

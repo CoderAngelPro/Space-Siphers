@@ -1,9 +1,10 @@
 extends CharacterBody2D
 
-const BASHER_MAX_HEALTH: int = 100
-const BASHER_MOVE_SPEED: float = 120.0
-const BASHER_DMG: int = 5
-const BASHER_ATK_CLD: float = 1.0
+# Stats for Basher; Max health increases as waves continue.
+@export var basher_max_health: int = 100
+@export var basher_move_speed: float = 120.0
+@export var basher_dmg_to_player: int = 5
+@export var basher_atk_cld: float = 1.0
 
 @export var experience_reward: int = 10
 
@@ -23,15 +24,9 @@ var player_node: CharacterBody2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	add_to_group("enemies")
-	basher_current_health = GameSettings.get_enemy_max_health(BASHER_MAX_HEALTH)
+	basher_current_health = GameSettings.get_enemy_max_health(basher_max_health)
 	player_node = get_node("/root/Game_Scene/SS_Player_Node") as CharacterBody2D
-
-	spawn_position = Vector2(
-		randf_range(spawn_min.x, spawn_max.x),
-		randf_range(spawn_min.y, spawn_max.y)
-	)
-
-	global_position = spawn_position
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	basher_atk_timer = maxf(basher_atk_timer - delta, 0.0)
@@ -48,7 +43,7 @@ func _physics_process(delta: float) -> void:
 	
 	# moves basher to player
 	var direction:= global_position.direction_to(player_node.global_position)
-	velocity = direction * BASHER_MOVE_SPEED
+	velocity = direction * basher_move_speed
 	move_and_slide()
 	
 	# tries to attack player once colliding with them
@@ -60,8 +55,8 @@ func _try_attack() -> void:
 		return
 	
 	if player_node.has_method("take_damage"):
-		player_node.take_damage(BASHER_DMG)
-		basher_atk_timer = BASHER_ATK_CLD
+		player_node.take_damage(basher_dmg_to_player)
+		basher_atk_timer = basher_atk_cld
 		
 func take_damage(amount: int) -> void:
 	if amount <= 0 or basher_current_health <= 0 or is_queued_for_deletion():
@@ -75,6 +70,7 @@ func take_damage(amount: int) -> void:
 		
 	flash_hit()
 		
+# Causes red flash effect
 func flash_hit() -> void:
 	# Stop the previous flash if another hit arrives.
 	if hit_flash_tween != null and hit_flash_tween.is_valid():
