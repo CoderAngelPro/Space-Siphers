@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scene_Folders/Main_Game/FX/pixel_effect.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/projectiles/impact/impact_blue/frame_00.png" id="2_frame"]
+[ext_resource type="Texture2D" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/projectiles/impact/impact_blue/frame_01.png" id="3_frame"]
+[ext_resource type="Texture2D" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/projectiles/impact/impact_blue/frame_02.png" id="4_frame"]
+[ext_resource type="Texture2D" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/projectiles/impact/impact_blue/frame_03.png" id="5_frame"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_animation"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_frame")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_frame")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_frame")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_frame")
+}],
+"loop": false,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="BlueImpact" type="AnimatedSprite2D"]
+z_index = 1
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_animation")
+autoplay = "default"
+script = ExtResource("1_script")

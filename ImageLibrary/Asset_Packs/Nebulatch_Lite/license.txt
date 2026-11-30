@@ -1,0 +1,23 @@
+NEBULATCH LITE: 24 free sci-fi HUD sprites (free sample of the 622-sprite Nebulatch kit)
+Licence for buyers. Seller: itsmarioHQ (Serbia). Contact: message itsmarioHQ through its itch.io profile.
+
+YOU MAY
+- Use these sprites and overlays in any number of games, apps, prototypes, videos and other projects, free or commercial.
+- Edit, recolour, resize, crop or combine them to fit your project.
+- Ship them inside your finished project (built game files, exported video and so on).
+- Use them for life. No royalties, no extra fees. Credit is welcome but not required
+  ("UI: Nebulatch by itsmarioHQ").
+
+YOU MAY NOT
+- Resell, give away, re-upload or share the raw image files on their own or as part of
+  another asset pack, UI kit, icon set, overlay pack or template, edited or not.
+- Claim you made the original sprites, or register them as your own trademark or logo.
+- Use them in NFTs or put the raw files in AI training datasets.
+
+HOW THESE SPRITES WERE MADE
+Every sprite and overlay was drawn from scratch by Python code (Pillow + numpy) written by AI agents working for
+itsmarioHQ: simple shapes, our own colour ramps, our own 5x7 pixel font, automatic pixel outlines and shading,
+and seeded random noise for the hologram glitch frames.
+No AI image generators were used, and nothing was traced or copied from other artists' work.
+
+The files are provided as-is. If something is wrong with a file, contact us and we will fix it.

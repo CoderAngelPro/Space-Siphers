@@ -1,5 +1,7 @@
 extends Area2D
 
+const IMPACT_EFFECT: PackedScene = preload("res://Scene_Folders/Main_Game/FX/blue_impact.tscn")
+
 @export var speed: float = 700.0
 @export var lifetime: float = 2.0
 
@@ -25,21 +27,15 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 	
 func _on_body_entered(body: Node2D) -> void:
-	print("Bullet touched: ", body.name)
-	print("In enemies group: ", body.is_in_group("enemies"))
-	print("Has take_damage: ", body.has_method("take_damage"))
-
 	if has_hit or not body.is_in_group("enemies"):
 		return
 
 	has_hit = true
 
 	if body.has_method("take_damage"):
-		print("Applying damage: ", damage)
 		body.take_damage(damage)
 
+	var effect := IMPACT_EFFECT.instantiate() as AnimatedSprite2D
+	get_parent().add_child(effect)
+	effect.global_position = global_position
 	queue_free()
-
-#Temporary bullet sprite, remove later
-func _draw() -> void:
-	draw_circle(Vector2.ZERO, 4.0, Color.YELLOW)

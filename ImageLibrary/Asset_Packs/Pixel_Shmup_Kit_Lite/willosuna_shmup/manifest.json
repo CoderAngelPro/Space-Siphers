@@ -1,0 +1,450 @@
+{
+ "pack": "Pixel Spaceships & Shmup Kit Lite",
+ "scale_folders": {
+  "x1": 1,
+  "x4": 4
+ },
+ "sprites": [
+  {
+   "category": "player_ship",
+   "name": "arrow",
+   "palette": "azure",
+   "w": 32,
+   "h": 32,
+   "files": [
+    "player/arrow/azure/bank_left_2.png",
+    "player/arrow/azure/bank_left_1.png",
+    "player/arrow/azure/center.png",
+    "player/arrow/azure/bank_right_1.png",
+    "player/arrow/azure/bank_right_2.png"
+   ],
+   "strip": "player/arrow/azure/bank_strip.png",
+   "pivot": [
+    16,
+    16
+   ],
+   "hitbox": [
+    9,
+    7,
+    14,
+    15
+   ],
+   "core_hitbox": [
+    14,
+    14,
+    4,
+    4
+   ],
+   "engine_ports": [
+    [
+     12,
+     27
+    ],
+    [
+     20,
+     27
+    ]
+   ]
+  },
+  {
+   "category": "ui",
+   "file": "ui/bar_frame_small.png",
+   "w": 48,
+   "h": 10
+  },
+  {
+   "category": "ui",
+   "file": "ui/bar_frame_medium.png",
+   "w": 80,
+   "h": 10
+  },
+  {
+   "category": "ui",
+   "file": "ui/boss_bar_frame.png",
+   "w": 200,
+   "h": 12
+  },
+  {
+   "category": "ui",
+   "file": "ui/bar_fill_health.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "category": "ui",
+   "file": "ui/bar_fill_shield.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "category": "ui",
+   "file": "ui/bar_fill_energy.png",
+   "w": 8,
+   "h": 8
+  },
+  {
+   "category": "ui",
+   "file": "ui/bar_fill_boss.png",
+   "w": 8,
+   "h": 10
+  },
+  {
+   "category": "ui",
+   "file": "ui/digits/digit_0.png",
+   "w": 5,
+   "h": 8
+  },
+  {
+   "category": "ui",
+   "file": "ui/digits/digit_1.png",
+   "w": 5,
+   "h": 8
+  },
+  {
+   "category": "ui",
+   "file": "ui/digits/digit_2.png",
+   "w": 5,
+   "h": 8
+  },
+  {
+   "category": "ui",
+   "file": "ui/digits/digit_3.png",
+   "w": 5,
+   "h": 8
+  },
+  {
+   "category": "ui",
+   "file": "ui/digits/digit_4.png",
+   "w": 5,
+   "h": 8
+  },
+  {
+   "category": "ui",
+   "file": "ui/digits/digit_5.png",
+   "w": 5,
+   "h": 8
+  },
+  {
+   "category": "ui",
+   "file": "ui/digits/digit_6.png",
+   "w": 5,
+   "h": 8
+  },
+  {
+   "category": "ui",
+   "file": "ui/digits/digit_7.png",
+   "w": 5,
+   "h": 8
+  },
+  {
+   "category": "ui",
+   "file": "ui/digits/digit_8.png",
+   "w": 5,
+   "h": 8
+  },
+  {
+   "category": "ui",
+   "file": "ui/digits/digit_9.png",
+   "w": 5,
+   "h": 8
+  },
+  {
+   "category": "ui",
+   "file": "ui/digits/digit_x.png",
+   "w": 5,
+   "h": 8
+  },
+  {
+   "category": "ui",
+   "file": "ui/digits/digit_colon.png",
+   "w": 5,
+   "h": 8
+  },
+  {
+   "category": "ui",
+   "file": "ui/life_icon.png",
+   "w": 16,
+   "h": 16
+  },
+  {
+   "category": "ui",
+   "file": "ui/bomb_icon.png",
+   "w": 10,
+   "h": 10
+  }
+ ],
+ "animations": [
+  {
+   "name": "enemies/drone/drone_24_green_idle",
+   "frames": 4,
+   "w": 24,
+   "h": 24,
+   "fps": 8,
+   "loop": true,
+   "strip": "enemies/drone/drone_24_green_idle_strip.png",
+   "frames_folder": "enemies/drone/drone_24_green_idle/",
+   "category": "enemy",
+   "family": "drone",
+   "size": 24,
+   "tier": "green",
+   "pivot": [
+    12,
+    12
+   ],
+   "hitbox": [
+    2,
+    6,
+    19,
+    13
+   ]
+  },
+  {
+   "name": "enemies/fighter/fighter_24_orange_idle",
+   "frames": 4,
+   "w": 24,
+   "h": 24,
+   "fps": 8,
+   "loop": true,
+   "strip": "enemies/fighter/fighter_24_orange_idle_strip.png",
+   "frames_folder": "enemies/fighter/fighter_24_orange_idle/",
+   "category": "enemy",
+   "family": "fighter",
+   "size": 24,
+   "tier": "orange",
+   "pivot": [
+    12,
+    12
+   ],
+   "hitbox": [
+    4,
+    4,
+    16,
+    17
+   ]
+  },
+  {
+   "name": "enemies/saucer/saucer_32_purple_idle",
+   "frames": 4,
+   "w": 32,
+   "h": 32,
+   "fps": 8,
+   "loop": true,
+   "strip": "enemies/saucer/saucer_32_purple_idle_strip.png",
+   "frames_folder": "enemies/saucer/saucer_32_purple_idle/",
+   "category": "enemy",
+   "family": "saucer",
+   "size": 32,
+   "tier": "purple",
+   "pivot": [
+    16,
+    16
+   ],
+   "hitbox": [
+    3,
+    7,
+    26,
+    18
+   ]
+  },
+  {
+   "name": "engine_flames/style_1_blue",
+   "frames": 4,
+   "w": 10,
+   "h": 18,
+   "fps": 16,
+   "loop": true,
+   "strip": "engine_flames/style_1_blue_strip.png",
+   "frames_folder": "engine_flames/style_1_blue/",
+   "category": "engine_flame",
+   "attach": [
+    4,
+    0
+   ],
+   "note": "place pixel (4, 0) on an engine_port of the ship"
+  },
+  {
+   "name": "projectiles/orb/orb_red",
+   "frames": 4,
+   "w": 8,
+   "h": 8,
+   "fps": 12,
+   "loop": true,
+   "strip": "projectiles/orb/orb_red_strip.png",
+   "frames_folder": "projectiles/orb/orb_red/",
+   "category": "projectile"
+  },
+  {
+   "name": "projectiles/needle/needle_blue",
+   "frames": 4,
+   "w": 8,
+   "h": 16,
+   "fps": 12,
+   "loop": true,
+   "strip": "projectiles/needle/needle_blue_strip.png",
+   "frames_folder": "projectiles/needle/needle_blue/",
+   "category": "projectile"
+  },
+  {
+   "name": "projectiles/muzzle/muzzle_blue",
+   "frames": 3,
+   "w": 12,
+   "h": 12,
+   "fps": 20,
+   "loop": false,
+   "strip": "projectiles/muzzle/muzzle_blue_strip.png",
+   "frames_folder": "projectiles/muzzle/muzzle_blue/",
+   "category": "muzzle_flash"
+  },
+  {
+   "name": "projectiles/impact/impact_blue",
+   "frames": 4,
+   "w": 16,
+   "h": 16,
+   "fps": 20,
+   "loop": false,
+   "strip": "projectiles/impact/impact_blue_strip.png",
+   "frames_folder": "projectiles/impact/impact_blue/",
+   "category": "impact"
+  },
+  {
+   "name": "explosions/explosion_32_orange",
+   "frames": 10,
+   "w": 32,
+   "h": 32,
+   "fps": 16,
+   "loop": false,
+   "strip": "explosions/explosion_32_orange_strip.png",
+   "frames_folder": "explosions/explosion_32_orange/",
+   "category": "explosion"
+  },
+  {
+   "name": "shields/bubble_blue_on",
+   "frames": 4,
+   "w": 40,
+   "h": 40,
+   "fps": 12,
+   "loop": false,
+   "strip": "shields/bubble_blue_on_strip.png",
+   "frames_folder": "shields/bubble_blue_on/",
+   "category": "shield",
+   "note": "center on the ship pivot"
+  },
+  {
+   "name": "shields/bubble_blue_idle",
+   "frames": 4,
+   "w": 40,
+   "h": 40,
+   "fps": 12,
+   "loop": true,
+   "strip": "shields/bubble_blue_idle_strip.png",
+   "frames_folder": "shields/bubble_blue_idle/",
+   "category": "shield",
+   "note": "center on the ship pivot"
+  },
+  {
+   "name": "shields/bubble_blue_hit",
+   "frames": 4,
+   "w": 40,
+   "h": 40,
+   "fps": 12,
+   "loop": false,
+   "strip": "shields/bubble_blue_hit_strip.png",
+   "frames_folder": "shields/bubble_blue_hit/",
+   "category": "shield",
+   "note": "center on the ship pivot"
+  },
+  {
+   "name": "shields/bubble_blue_break",
+   "frames": 4,
+   "w": 40,
+   "h": 40,
+   "fps": 12,
+   "loop": false,
+   "strip": "shields/bubble_blue_break_strip.png",
+   "frames_folder": "shields/bubble_blue_break/",
+   "category": "shield",
+   "note": "center on the ship pivot"
+  },
+  {
+   "name": "powerups/power_gold",
+   "frames": 8,
+   "w": 16,
+   "h": 16,
+   "fps": 12,
+   "loop": true,
+   "strip": "powerups/power_gold_strip.png",
+   "frames_folder": "powerups/power_gold/",
+   "category": "powerup"
+  },
+  {
+   "name": "powerups/shield_gold",
+   "frames": 8,
+   "w": 16,
+   "h": 16,
+   "fps": 12,
+   "loop": true,
+   "strip": "powerups/shield_gold_strip.png",
+   "frames_folder": "powerups/shield_gold/",
+   "category": "powerup"
+  },
+  {
+   "name": "ui/warning_banner",
+   "frames": 4,
+   "w": 61,
+   "h": 16,
+   "fps": 6,
+   "loop": true,
+   "strip": "ui/warning_banner_strip.png",
+   "frames_folder": "ui/warning_banner/",
+   "category": "ui"
+  }
+ ],
+ "backgrounds": [
+  {
+   "name": "deep_blue",
+   "w": 256,
+   "h": 512,
+   "layers": [
+    {
+     "file": "backgrounds/deep_blue/00_space.png",
+     "name": "space",
+     "scroll_scale": 0.0,
+     "z": 0
+    },
+    {
+     "file": "backgrounds/deep_blue/01_stars_far.png",
+     "name": "stars_far",
+     "scroll_scale": 0.15,
+     "z": 1
+    },
+    {
+     "file": "backgrounds/deep_blue/02_nebula.png",
+     "name": "nebula",
+     "scroll_scale": 0.3,
+     "z": 2
+    },
+    {
+     "file": "backgrounds/deep_blue/03_stars_near.png",
+     "name": "stars_near",
+     "scroll_scale": 0.6,
+     "z": 3
+    },
+    {
+     "file": "backgrounds/deep_blue/04_bodies.png",
+     "name": "bodies",
+     "scroll_scale": 0.85,
+     "z": 4
+    }
+   ],
+   "flat": "backgrounds/deep_blue/deep_blue_flat.png",
+   "seamless": "vertical and horizontal"
+  }
+ ],
+ "units": "x1 pixels; multiply by 4 for x4",
+ "facing": "player ships face up, enemies and bosses face down",
+ "nine_slice": {
+  "ui/bar_frame_small.png": 2,
+  "ui/bar_frame_medium.png": 2,
+  "ui/boss_bar_frame.png": 2
+ }
+}

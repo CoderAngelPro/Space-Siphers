@@ -4,9 +4,36 @@
 [ext_resource type="PackedScene" uid="uid://c4rqit886lcl7" path="res://Scene_Folders/Main_Game/SS_Enemies.tscn" id="2_enemies"]
 [ext_resource type="Script" uid="uid://b7ynupi6bh3kr" path="res://Scene_Folders/Main_Game/ss_game.gd" id="3_script"]
 [ext_resource type="PackedScene" uid="uid://6itb4c4x2xvj" path="res://Scene_Folders/Arena/arena.tscn" id="4_yc37x"]
+[ext_resource type="Script" uid="uid://vmr3oita0g1e" path="res://Scene_Folders/Main_Game/ss_hud.gd" id="5_hud"]
+[ext_resource type="Texture2D" uid="uid://lj7fadwxofif" path="res://ImageLibrary/Weapons/gun.png" id="6_gun"]
+[ext_resource type="Texture2D" uid="uid://c42t5t5s1msi7" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/bar_frame_medium.png" id="7_bar_frame"]
+[ext_resource type="Texture2D" uid="uid://buruqj6xuh5qj" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/bar_fill_health.png" id="8_health"]
+[ext_resource type="Texture2D" uid="uid://0nk4nf3b0kq" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/bar_fill_energy.png" id="9_energy"]
+[ext_resource type="Texture2D" uid="uid://ddmxqq8kr6jud" path="res://ImageLibrary/Asset_Packs/Nebulatch_Lite/png/1x/reticle_lock_on.png" id="10_reticle"]
+[ext_resource type="Texture2D" uid="uid://hf5d7nxk5usa" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/warning_banner/frame_00.png" id="11_warning"]
+[ext_resource type="Texture2D" uid="uid://crjyqhjoanard" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/warning_banner/frame_01.png" id="12_warning"]
+[ext_resource type="Texture2D" uid="uid://cfl2bj8scrd50" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/warning_banner/frame_02.png" id="13_warning"]
+[ext_resource type="Texture2D" uid="uid://dais0oakruxsj" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/warning_banner/frame_03.png" id="14_warning"]
 
-[ext_resource type="Script" path="res://Scene_Folders/Main_Game/ss_hud.gd" id="5_hud"]
-[ext_resource type="Texture2D" path="res://ImageLibrary/Weapons/gun.png" id="6_gun"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_warning"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_warning")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_warning")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_warning")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_warning")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 4.0
+}]
 
 [node name="Game_Scene" type="Node2D" unique_id=1624846081]
 script = ExtResource("3_script")
@@ -22,26 +49,31 @@ position = Vector2(157, -298)
 [node name="HUD" type="CanvasLayer" parent="." unique_id=110301836]
 
 [node name="Controls" type="Label" parent="HUD" unique_id=1380054230]
+anchors_preset = 10
+anchor_right = 1.0
 offset_left = 24.0
 offset_top = 20.0
-offset_right = 420.0
-offset_bottom = 48.0
+offset_right = -24.0
+offset_bottom = 64.0
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
-theme_override_font_sizes/font_size = 18
+theme_override_font_sizes/font_size = 14
 text = "WASD  Move     /     Q/E  Switch weapon     /     Esc  Main menu"
+autowrap_mode = 2
 
-[node name="Status" type="Control" parent="HUD"]
-layout_mode = 0
+[node name="Status" type="Control" parent="HUD" unique_id=992560322]
+texture_filter = 1
+layout_mode = 3
+anchors_preset = 0
 offset_left = 16.0
-offset_top = 464.0
+offset_top = 891.0
 offset_right = 416.0
-offset_bottom = 704.0
+offset_bottom = 1131.0
 mouse_filter = 2
 script = ExtResource("5_hud")
 
-[node name="WeaponIcon" type="TextureRect" parent="HUD/Status"]
+[node name="WeaponIcon" type="TextureRect" parent="HUD/Status" unique_id=485824259]
 texture_filter = 2
 layout_mode = 0
 offset_left = 34.4
@@ -52,3 +84,80 @@ mouse_filter = 2
 texture = ExtResource("6_gun")
 expand_mode = 1
 stretch_mode = 5
+
+[node name="HealthBar" type="TextureProgressBar" parent="HUD/Status" unique_id=569971419]
+texture_filter = 1
+layout_mode = 0
+offset_left = 225.6
+offset_top = 152.0
+offset_right = 382.40002
+offset_bottom = 176.0
+mouse_filter = 2
+step = 0.1
+value = 100.0
+nine_patch_stretch = true
+stretch_margin_left = 2
+stretch_margin_top = 2
+stretch_margin_right = 2
+stretch_margin_bottom = 2
+texture_under = ExtResource("7_bar_frame")
+texture_progress = ExtResource("8_health")
+
+[node name="Frame" type="NinePatchRect" parent="HUD/Status/HealthBar" unique_id=334769076]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_bar_frame")
+draw_center = false
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="ExperienceBar" type="TextureProgressBar" parent="HUD/Status" unique_id=151263733]
+texture_filter = 1
+layout_mode = 0
+offset_left = 225.6
+offset_top = 89.6
+offset_right = 382.40002
+offset_bottom = 113.6
+mouse_filter = 2
+step = 0.1
+nine_patch_stretch = true
+stretch_margin_left = 2
+stretch_margin_top = 2
+stretch_margin_right = 2
+stretch_margin_bottom = 2
+texture_under = ExtResource("7_bar_frame")
+texture_progress = ExtResource("9_energy")
+
+[node name="Frame" type="NinePatchRect" parent="HUD/Status/ExperienceBar" unique_id=1254493964]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_bar_frame")
+draw_center = false
+patch_margin_left = 2
+patch_margin_top = 2
+patch_margin_right = 2
+patch_margin_bottom = 2
+
+[node name="LowHealthWarning" type="AnimatedSprite2D" parent="HUD" unique_id=557862666]
+visible = false
+texture_filter = 1
+position = Vector2(998, 80)
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_warning")
+
+[node name="TargetReticle" type="Sprite2D" parent="." unique_id=1496647871]
+visible = false
+z_index = 10
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("10_reticle")

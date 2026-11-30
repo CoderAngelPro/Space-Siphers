@@ -1,5 +1,7 @@
 extends Area2D
 
+const EXPLOSION_EFFECT: PackedScene = preload("res://Scene_Folders/Main_Game/FX/orange_explosion.tscn")
+
 @export var speed: float = 350.0
 @export var lifetime: float = 4.0
 @export var splash_radius: float = 120.0
@@ -63,23 +65,13 @@ func explode() -> void:
 			if enemy.has_method("take_damage"):
 				enemy.take_damage(damage)
 
-	# Show a temporary explosion circle before removing the rocket.
+	# The visual finishes independently while the projectile keeps its original lifetime.
+	$AnimatedSprite2D.hide()
+	var effect := EXPLOSION_EFFECT.instantiate() as AnimatedSprite2D
+	get_parent().add_child(effect)
+	effect.global_position = global_position
+	effect.scale = Vector2.ONE * (splash_radius / 16.0)
 	set_deferred("monitoring", false)
-	queue_redraw()
 
 	await get_tree().create_timer(0.15).timeout
 	queue_free()
-
-
-func _draw() -> void:
-	if has_exploded:
-		draw_circle(
-			Vector2.ZERO,
-			splash_radius,
-			Color(1.0, 0.5, 0.0, 0.3)
-		)
-	else:
-		draw_rect(
-			Rect2(-8.0, -3.0, 16.0, 6.0),
-			Color.ORANGE
-		)
