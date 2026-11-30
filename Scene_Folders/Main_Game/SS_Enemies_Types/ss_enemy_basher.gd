@@ -5,6 +5,8 @@ const BASHER_MOVE_SPEED: float = 120.0
 const BASHER_DMG: int = 5
 const BASHER_ATK_CLD: float = 1.0
 
+@export var experience_reward: int = 10
+
 @onready var basher_damage_area: Area2D = $"DamageArea (Area2D)"
 @onready var basher_sprite: Sprite2D = $Sprite2D
 @onready var basher_normal_color: Color = basher_sprite.self_modulate
@@ -21,7 +23,7 @@ var player_node: CharacterBody2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	add_to_group("enemies")
-	basher_current_health = BASHER_MAX_HEALTH
+	basher_current_health = GameSettings.get_enemy_max_health(BASHER_MAX_HEALTH)
 	player_node = get_node("/root/Game_Scene/SS_Player_Node") as CharacterBody2D
 
 	spawn_position = Vector2(
@@ -62,8 +64,12 @@ func _try_attack() -> void:
 		basher_atk_timer = BASHER_ATK_CLD
 		
 func take_damage(amount: int) -> void:
-	basher_current_health -= amount
+	if amount <= 0 or basher_current_health <= 0 or is_queued_for_deletion():
+		return
+	basher_current_health = maxi(basher_current_health - amount, 0)
 	if basher_current_health <= 0:
+		if is_instance_valid(player_node):
+			player_node.add_experience(experience_reward)
 		queue_free()
 		return
 		

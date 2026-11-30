@@ -4,6 +4,8 @@ const GOOPY_MAX_HEALTH: int = 100
 const GOOPY_MOVE_SPEED: float = 120.0
 const GOOPY_ATK_CLD: float = 1.0
 
+@export var experience_reward: int = 10
+
 @onready var goopy_damage_area: Area2D = $"DamageArea (Area2D)"
 @onready var goopy_sprite: Sprite2D = $Sprite2D
 @onready var goopy_normal_color: Color = goopy_sprite.self_modulate
@@ -20,7 +22,7 @@ var player_node: CharacterBody2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	add_to_group("enemies")
-	goopy_current_health = GOOPY_MAX_HEALTH
+	goopy_current_health = GameSettings.get_enemy_max_health(GOOPY_MAX_HEALTH)
 	player_node = get_node("/root/Game_Scene/SS_Player_Node") as CharacterBody2D
 
 	spawn_position = Vector2(
@@ -59,11 +61,15 @@ func _try_attack() -> void:
 	if player_node.has_method("goopy_slowdown_effect"):
 		player_node.goopy_slowdown_effect()
 		goopy_atk_timer = GOOPY_ATK_CLD
-		take_damage(100)
+		queue_free()
 		
 func take_damage(amount: int) -> void:
-	goopy_current_health -= amount
+	if amount <= 0 or goopy_current_health <= 0 or is_queued_for_deletion():
+		return
+	goopy_current_health = maxi(goopy_current_health - amount, 0)
 	if goopy_current_health <= 0:
+		if is_instance_valid(player_node):
+			player_node.add_experience(experience_reward)
 		queue_free()
 		return
 		

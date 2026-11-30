@@ -5,6 +5,8 @@ const SPEED_DEMON_MOVE_SPEED: float = 180.0
 const SPEED_DEMON_DMG: int = 5
 const SPEED_DEMON_ATK_CLD: float = 1.0
 
+@export var experience_reward: int = 10
+
 @onready var speed_demon_damage_area: Area2D = $"DamageArea (Area2D)"
 @onready var speed_demon_sprite: Sprite2D = $Sprite2D
 @onready var speed_demon_normal_color: Color = speed_demon_sprite.self_modulate
@@ -21,7 +23,7 @@ var player_node: CharacterBody2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	add_to_group("enemies")
-	speed_demon_current_health = SPEED_DEMON_MAX_HEALTH
+	speed_demon_current_health = GameSettings.get_enemy_max_health(SPEED_DEMON_MAX_HEALTH)
 	player_node = get_node("/root/Game_Scene/SS_Player_Node") as CharacterBody2D
 
 	spawn_position = Vector2(
@@ -62,8 +64,12 @@ func _try_attack() -> void:
 		speed_demon_atk_timer = SPEED_DEMON_ATK_CLD
 		
 func take_damage(amount: int) -> void:
-	speed_demon_current_health -= amount
+	if amount <= 0 or speed_demon_current_health <= 0 or is_queued_for_deletion():
+		return
+	speed_demon_current_health = maxi(speed_demon_current_health - amount, 0)
 	if speed_demon_current_health <= 0:
+		if is_instance_valid(player_node):
+			player_node.add_experience(experience_reward)
 		queue_free()
 		return
 		
