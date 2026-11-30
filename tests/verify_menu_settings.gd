@@ -27,6 +27,8 @@ func _run() -> void:
 	var settings: Node = root.get_node("GameSettings")
 	var original_difficulty: int = settings.difficulty
 	var original_fullscreen: bool = settings.fullscreen
+	_check(settings.difficulty == 0, "Startup uses Easy without saved settings")
+	_check(not settings.fullscreen, "Startup uses windowed mode without saved settings")
 	var menu_scene: PackedScene = load("res://Scene_Folders/Main_Menu/SS_Menu.tscn")
 	var game_scene: PackedScene = load("res://Scene_Folders/Main_Game/SS_Game.tscn")
 	var settings_script: GDScript = load("res://Scene_Folders/Main_Menu/game_settings.gd")
@@ -38,6 +40,9 @@ func _run() -> void:
 	viewport.add_child(menu)
 	await _settle()
 	_check(not menu.get_node("%SettingsWindow").visible, "Settings start closed")
+	_check(menu.get_node("%DifficultyOption").selected == 0, "Initial difficulty control matches the default")
+	_check(not menu.get_node("%FullscreenToggle").button_pressed, "Initial fullscreen control matches the default")
+	_check(menu.get_node("%DifficultyOption").tooltip_text.contains("Basher / Goopy: 100 HP"), "Initial health preview uses the default multiplier")
 
 	for index in 3:
 		menu.get_node("%DifficultyOption").item_selected.emit(index)
