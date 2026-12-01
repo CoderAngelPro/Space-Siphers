@@ -17,7 +17,8 @@ const PLAYER_SAFE_RADIUS: float = 750.0
 const MAX_SPAWN_ATTEMPTS: int = 100
 const SD_GROUP_RADIUS: float = 150.0
 
-@export_range(0.1, 60.0, 0.1) var spawn_interval: float = 3.0
+@export_range(0.1, 60.0, 0.1) var spawn_interval: float = 1.5
+@export var max_enemy_limit: int = 40
 @onready var player : CharacterBody2D = $SS_Player_Node
 
 # Checks if chosen spawn position is close to player
@@ -38,6 +39,10 @@ func spawn_enemy() -> void:
 	if not is_instance_valid(player):
 		return
 	
+	var enemy_count: int = get_tree().get_nodes_in_group("enemies").size()
+	if enemy_count >= max_enemy_limit:
+		return
+	
 	var spawn_roll: int = randi_range(1, 15)
 	var selected_scene: PackedScene
 	
@@ -53,6 +58,11 @@ func spawn_enemy() -> void:
 		selected_scene = MOTHERSHIP_SCENE
 	
 	var is_speed_demon: bool = selected_scene == SPEED_DEMON_SCENE
+	
+	var enemies_to_spawn: int = 3 if is_speed_demon else 1
+	if enemy_count + enemies_to_spawn > max_enemy_limit:
+		return
+	
 	var offsets: Array[Vector2] = [Vector2.ZERO]
 	
 	# Adjusts speed demons to spawn in small cluster

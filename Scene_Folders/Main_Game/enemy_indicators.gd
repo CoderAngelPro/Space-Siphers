@@ -5,7 +5,7 @@ const EDGE_MARGIN: float = 48.0
 const PACKING_STEP: float = 8.0
 const FRAME_TEXTURE: Texture2D = preload("res://ImageLibrary/Asset_Packs/Nebulatch_Lite/png/1x/panel_hud.png")
 
-@onready var player: CharacterBody2D = get_node("../../SS_Player_Node")
+@onready var player: CharacterBody2D = get_node("/root/Game_Scene/SS_Player_Node")
 @onready var status: Control = get_node("../Status")
 @onready var warning: AnimatedSprite2D = get_node("../LowHealthWarning")
 var templates: Dictionary[String, TextureRect] = {}
@@ -34,10 +34,8 @@ func _ready() -> void:
 			crop.filter_clip = true
 			textures[path] = crop
 
-
 func _process(_delta: float) -> void:
 	refresh_indicators()
-
 
 func refresh_indicators() -> void:
 	marker_positions.clear()
@@ -79,6 +77,7 @@ func refresh_indicators() -> void:
 			continue
 		if not indicators.has(id):
 			var created_icon := templates[script.resource_path].duplicate(0) as TextureRect
+			created_icon.remove_meta("enemy_script")
 			created_icon.name = "EnemyIndicator_%d" % id
 			created_icon.set_anchors_preset(Control.PRESET_TOP_LEFT)
 			created_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE

@@ -14,8 +14,6 @@ extends CharacterBody2D
 var hit_flash_tween: Tween
 
 var spawn_position: Vector2
-var spawn_min: Vector2 = Vector2(-1000, -600)
-var spawn_max: Vector2 = Vector2(1000, 600)
 
 var speed_demon_current_health: int
 var speed_demon_atk_timer: float = 0.0
@@ -31,7 +29,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	speed_demon_atk_timer = maxf(speed_demon_atk_timer - delta, 0.0)
 	
-	if player_node == null or not is_instance_valid(player_node):
+	if player_node == null or not is_instance_valid(player_node) or not player_node.is_alive:
 		velocity = Vector2.ZERO
 		return
 		

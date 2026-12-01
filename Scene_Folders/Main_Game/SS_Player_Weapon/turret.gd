@@ -5,7 +5,7 @@ enum WeaponType { SINGLE, SHOTGUN, ROCKET }
 @export var weapon_name: String = "Turret"
 @export var weapon_icon: Texture2D
 @export var weapon_type: WeaponType = WeaponType.SINGLE
-@export_range(0.0, 90.0) var spread_angle_degrees: float = 45.0
+@export_range(0.0, 90.0) var spread_angle_degrees: float = 15.0
 
 @export var bullet_scene: PackedScene
 @export var damage: int = 50

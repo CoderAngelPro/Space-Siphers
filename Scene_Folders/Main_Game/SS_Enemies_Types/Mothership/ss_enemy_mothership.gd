@@ -7,13 +7,13 @@ extends CharacterBody2D
 var mothership_current_health: int
 var mothership_spawner_timer: float = 0.0
 
+@export var experience_reward: int = 20
+
 @onready var mothership_sprite: Sprite2D = $Sprite2D
 @onready var mothership_normal_color: Color = mothership_sprite.self_modulate
 var hit_flash_tween: Tween
 
 var spawn_position: Vector2
-var spawn_min: Vector2 = Vector2(-1000, -600)
-var spawn_max: Vector2 = Vector2(1000, 600)
 
 # Packed Scene constants to allow for spawning other enemies. Player_node references player.
 const BASHER_SCENE: PackedScene = preload("res://Scene_Folders/Main_Game/SS_Enemies_Types/Basher/SS_Enemy_Basher.tscn")
@@ -24,17 +24,17 @@ var player_node: CharacterBody2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	add_to_group("enemies")
-	mothership_current_health = mothership_max_health
+	mothership_current_health = GameSettings.get_enemy_max_health(mothership_max_health)
 	mothership_spawner_timer = mothership_spawner_cld
 	player_node = get_node("/root/Game_Scene/SS_Player_Node") as CharacterBody2D
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
-	if player_node == null or not is_instance_valid(player_node):
+	if player_node == null or not is_instance_valid(player_node) or not player_node.is_alive:
 		velocity = Vector2.ZERO
 		return
 	
-	mothership_spawner_timer -= delta
+	mothership_spawner_timer = maxf(mothership_spawner_timer - delta, 0.0)
 	
 	if mothership_spawner_timer <= 0.0:
 		spawn_enemy()
@@ -52,6 +52,11 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 func spawn_enemy() -> void:
+	# Prevents spawning if the max enemy limit is reached.
+	var game:= get_parent()
+	if get_tree().get_nodes_in_group("enemies").size() >= game.max_enemy_limit:
+		return
+	
 	var selected_enemy: PackedScene
 	var rand_enemy_picker: int = randi_range(0,9)
 	
@@ -70,8 +75,12 @@ func spawn_enemy() -> void:
 	new_enemy.global_position = global_position + offset
 	
 func take_damage(amount: int) -> void:
-	mothership_current_health -= amount
+	if amount <= 0 or mothership_current_health <= 0 or is_queued_for_deletion():
+		return
+	mothership_current_health = maxi(mothership_current_health - amount, 0)
 	if mothership_current_health <= 0:
+		if is_instance_valid(player_node):
+			player_node.add_experience(experience_reward)
 		queue_free()
 		return
 		

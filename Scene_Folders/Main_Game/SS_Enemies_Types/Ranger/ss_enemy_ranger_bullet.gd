@@ -1,7 +1,7 @@
 extends Area2D
 
 # Stats for bullet
-@export var speed: float = 150.0
+@export var speed: float = 100
 @export var lifetime: float = 2.0
 @export var damage: int = 2
 

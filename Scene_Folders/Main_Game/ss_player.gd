@@ -12,7 +12,7 @@ signal weapon_changed(active_weapon: Node2D)
 var hit_flash_tween: Tween
 
 var player_max_health: int = 100
-var player_move_speed: float = 200.0
+@export var player_move_speed: float = 350.0
 var player_atk_cld: float = 2.0
 var player_dmg: int = 50
 

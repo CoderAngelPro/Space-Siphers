@@ -8,6 +8,7 @@ extends CharacterBody2D
 @export var ranger_approach_distance: float = 550.0
 @export var ranger_retreat_speed: float = 120
 
+@export var experience_reward: int = 10
 
 @onready var ranger_bullet_scene = preload(
 	"res://Scene_Folders/Main_Game/SS_Enemies_Types/Ranger/SS_enemy_ranger_bullet.tscn"
@@ -19,8 +20,6 @@ extends CharacterBody2D
 var hit_flash_tween: Tween
 
 var spawn_position: Vector2
-var spawn_min: Vector2 = Vector2(-1000, -600)
-var spawn_max: Vector2 = Vector2(1000, 600)
 
 var ranger_current_health: int
 var ranger_atk_timer: float = 0.0
@@ -29,16 +28,18 @@ var player_node: CharacterBody2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	add_to_group("enemies")
-	ranger_current_health = ranger_max_health
+	ranger_current_health = GameSettings.get_enemy_max_health(ranger_max_health)
 	player_node = get_node("/root/Game_Scene/SS_Player_Node") as CharacterBody2D
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	ranger_atk_timer = maxf(ranger_atk_timer - delta, 0.0)
 	
-	if player_node == null or not is_instance_valid(player_node):
+	if player_node == null or not is_instance_valid(player_node) or not player_node.is_alive:
 		velocity = Vector2.ZERO
 		return
+	
+	# Grabs player's distance and direction
 	var direction_to_player:= global_position.direction_to(
 		player_node.global_position
 	)
@@ -99,11 +100,16 @@ func shoot_at_player() -> void:
 	bullet.global_rotation = bullet.direction.angle()
 	
 	ranger_atk_timer = ranger_atk_cld
+
 func take_damage(amount: int) -> void:
-	ranger_current_health -= amount
-	if ranger_current_health <= 0:
-		queue_free()
+	if amount <= 0 or ranger_current_health <= 0 or is_queued_for_deletion():
 		return
+	ranger_current_health = maxi(ranger_current_health - amount, 0)
+	if ranger_current_health <= 0:
+		if is_instance_valid(player_node):
+			player_node.add_experience(experience_reward)
+		queue_free()
+		return	
 		
 	flash_hit()
 		

@@ -2,15 +2,16 @@
 
 [ext_resource type="Script" uid="uid://dosw2je2q8wq5" path="res://Scene_Folders/Main_Game/SS_Player_Weapon/turret.gd" id="1_avqbk"]
 [ext_resource type="PackedScene" uid="uid://s2de76gh1llc" path="res://Scene_Folders/Main_Game/SS_Player_Weapon/bullet_2d.tscn" id="2_2eot3"]
-[ext_resource type="Texture2D" path="res://ImageLibrary/Weapons/shotgun.png" id="3_icon"]
+[ext_resource type="Texture2D" uid="uid://c2fiam6vqk7m6" path="res://ImageLibrary/Weapons/shotgun.png" id="3_icon"]
 
 [node name="Turret2D" type="Node2D" unique_id=2108656172]
 script = ExtResource("1_avqbk")
 weapon_name = "Shotgun"
 weapon_icon = ExtResource("3_icon")
 weapon_type = 1
+spread_angle_degrees = 5.0
 bullet_scene = ExtResource("2_2eot3")
-damage = 15
+damage = 20
 fire_interval = 0.8
 
 [node name="Muzzle2D" type="Marker2D" parent="." unique_id=1723899888]

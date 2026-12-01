@@ -1,7 +1,7 @@
 @tool
 extends Control
 
-const DESIGN_SIZE := Vector2(500, 300)
+const DESIGN_SIZE := Vector2(375, 225)
 const OUTLINE := Color("164454")
 const CIRCLE_COLOR := Color("216987")
 const PANEL_TEXTURE: Texture2D = preload("res://ImageLibrary/Asset_Packs/Nebulatch_Lite/png/2x/panel_hud.png")

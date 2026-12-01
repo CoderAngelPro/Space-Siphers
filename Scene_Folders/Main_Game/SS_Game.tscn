@@ -6,7 +6,9 @@
 [ext_resource type="Script" uid="uid://vmr3oita0g1e" path="res://Scene_Folders/Main_Game/ss_hud.gd" id="5_hud"]
 [ext_resource type="Texture2D" uid="uid://lj7fadwxofif" path="res://ImageLibrary/Weapons/gun.png" id="6_gun"]
 [ext_resource type="Texture2D" uid="uid://c42t5t5s1msi7" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/bar_frame_medium.png" id="7_bar_frame"]
+[ext_resource type="Texture2D" uid="uid://d1c83rormugir" path="res://ImageLibrary/Enemy_Space_Carrier/ss_space_carrier_temp.png" id="8_8yklh"]
 [ext_resource type="Texture2D" uid="uid://buruqj6xuh5qj" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/bar_fill_health.png" id="8_health"]
+[ext_resource type="Texture2D" uid="uid://sebp2g6j5neb" path="res://ImageLibrary/Enemy_Ranger/ss_enemy_ranger_temp.png" id="8_hxw1c"]
 [ext_resource type="Texture2D" uid="uid://0nk4nf3b0kq" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/bar_fill_energy.png" id="9_energy"]
 [ext_resource type="Texture2D" uid="uid://ddmxqq8kr6jud" path="res://ImageLibrary/Asset_Packs/Nebulatch_Lite/png/1x/reticle_lock_on.png" id="10_reticle"]
 [ext_resource type="Texture2D" uid="uid://hf5d7nxk5usa" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/warning_banner/frame_00.png" id="11_warning"]
@@ -46,9 +48,6 @@ position = Vector2(-407, 236)
 
 [node name="Arena" parent="." unique_id=974625192 instance=ExtResource("4_yc37x")]
 
-[node name="SS_Enemies" parent="." unique_id=464861520 instance=ExtResource("2_enemies")]
-position = Vector2(157, -298)
-
 [node name="HUD" type="CanvasLayer" parent="." unique_id=110301836]
 
 [node name="EnemyIndicators" type="Control" parent="HUD" unique_id=175338008]
@@ -71,7 +70,7 @@ offset_bottom = 963.0
 mouse_filter = 2
 texture = ExtResource("16_goopy")
 expand_mode = 1
-metadata/enemy_script = "res://Scene_Folders/Main_Game/SS_Enemies_Types/ss_enemy_goopy.gd"
+metadata/enemy_script = "res://Scene_Folders/Main_Game/SS_Enemies_Types/Goopy/ss_enemy_goopy.gd"
 
 [node name="TextureRect2" type="TextureRect" parent="HUD/EnemyIndicators" unique_id=712280906]
 visible = false
@@ -83,7 +82,7 @@ offset_bottom = 970.0
 mouse_filter = 2
 texture = ExtResource("14_4bqpt")
 expand_mode = 1
-metadata/enemy_script = "res://Scene_Folders/Main_Game/SS_Enemies_Types/ss_enemy_basher.gd"
+metadata/enemy_script = "res://Scene_Folders/Main_Game/SS_Enemies_Types/Basher/ss_enemy_basher.gd"
 
 [node name="TextureRect3" type="TextureRect" parent="HUD/EnemyIndicators" unique_id=1141987616]
 visible = false
@@ -95,16 +94,41 @@ offset_bottom = 990.0
 mouse_filter = 2
 texture = ExtResource("15_bmsti")
 expand_mode = 1
-metadata/enemy_script = "res://Scene_Folders/Main_Game/SS_Enemies_Types/ss_enemy_speed_demon.gd"
+metadata/enemy_script = "res://Scene_Folders/Main_Game/SS_Enemies_Types/Speed_Demon/ss_enemy_speed_demon.gd"
+
+[node name="TextureRect4" type="TextureRect" parent="HUD/EnemyIndicators" unique_id=630019600]
+visible = false
+layout_mode = 0
+offset_left = 1406.0
+offset_top = 698.0
+offset_right = 1746.0
+offset_bottom = 990.0
+mouse_filter = 2
+texture = ExtResource("8_hxw1c")
+expand_mode = 1
+metadata/enemy_script = "res://Scene_Folders/Main_Game/SS_Enemies_Types/Ranger/ss_enemy_ranger.gd"
+
+[node name="TextureRect5" type="TextureRect" parent="HUD/EnemyIndicators" unique_id=1058215064]
+visible = false
+layout_mode = 0
+offset_left = 1406.0
+offset_top = 698.0
+offset_right = 1746.0
+offset_bottom = 990.0
+mouse_filter = 2
+texture = ExtResource("8_8yklh")
+expand_mode = 1
+metadata/enemy_script = "res://Scene_Folders/Main_Game/SS_Enemies_Types/Mothership/ss_enemy_mothership.gd"
 
 [node name="Status" type="Control" parent="HUD" unique_id=992560322]
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
 offset_left = 16.0
-offset_top = 895.0
-offset_right = 416.0
-offset_bottom = 1135.0
+offset_top = 471.0
+offset_right = 316.0
+offset_bottom = 651.0
+scale = Vector2(0.75, 0.75)
 mouse_filter = 2
 script = ExtResource("5_hud")
 
@@ -186,7 +210,7 @@ patch_margin_bottom = 2
 [node name="LowHealthWarning" type="AnimatedSprite2D" parent="HUD" unique_id=557862666]
 visible = false
 texture_filter = 1
-position = Vector2(778.5, 80)
+position = Vector2(639.5, 80)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_warning")
 

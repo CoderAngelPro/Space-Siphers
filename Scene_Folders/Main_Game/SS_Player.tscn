@@ -23,9 +23,7 @@ polygon = PackedVector2Array(-1.9833335, 1.6500001, -1.3333334, 0.4166667, -0.81
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1623775827]
 z_as_relative = false
-enabled = true
 zoom = Vector2(0.5, 0.5)
-limit_enabled = true
 limit_left = -4000
 limit_top = -4000
 limit_right = 4000
@@ -41,5 +39,6 @@ visible = false
 [node name="Shotgun2D" parent="Weapons2D" unique_id=688299161 instance=ExtResource("4_f02as")]
 process_mode = 4
 visible = false
+damage = 25
 
 [node name="RocketLauncher2D" parent="Weapons2D" unique_id=300218318 instance=ExtResource("5_a6n6l")]
