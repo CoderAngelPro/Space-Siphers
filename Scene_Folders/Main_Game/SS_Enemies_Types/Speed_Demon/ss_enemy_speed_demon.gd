@@ -1,9 +1,10 @@
 extends CharacterBody2D
 
-const SPEED_DEMON_MAX_HEALTH: int = 50
-const SPEED_DEMON_MOVE_SPEED: float = 180.0
-const SPEED_DEMON_DMG: int = 5
-const SPEED_DEMON_ATK_CLD: float = 1.0
+# Stats for Speed Demon; Max health increases as waves continue.
+@export var speed_demon_max_health: int = 50
+@export var speed_demon_move_speed: float = 150.0
+@export var speed_demon_dmg_to_player: int = 5
+@export var speed_demon_atk_cld: float = 1.0
 
 @export var experience_reward: int = 10
 
@@ -13,8 +14,6 @@ const SPEED_DEMON_ATK_CLD: float = 1.0
 var hit_flash_tween: Tween
 
 var spawn_position: Vector2
-var spawn_min: Vector2 = Vector2(-1000, -600)
-var spawn_max: Vector2 = Vector2(1000, 600)
 
 var speed_demon_current_health: int
 var speed_demon_atk_timer: float = 0.0
@@ -23,20 +22,14 @@ var player_node: CharacterBody2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	add_to_group("enemies")
-	speed_demon_current_health = GameSettings.get_enemy_max_health(SPEED_DEMON_MAX_HEALTH)
+	speed_demon_current_health = GameSettings.get_enemy_max_health(speed_demon_max_health)
 	player_node = get_node("/root/Game_Scene/SS_Player_Node") as CharacterBody2D
-
-	spawn_position = Vector2(
-		randf_range(spawn_min.x, spawn_max.x),
-		randf_range(spawn_min.y, spawn_max.y)
-	)
-
-	global_position = spawn_position
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	speed_demon_atk_timer = maxf(speed_demon_atk_timer - delta, 0.0)
 	
-	if player_node == null or not is_instance_valid(player_node):
+	if player_node == null or not is_instance_valid(player_node) or not player_node.is_alive:
 		velocity = Vector2.ZERO
 		return
 		
@@ -48,7 +41,7 @@ func _physics_process(delta: float) -> void:
 	
 	# moves speed_demon to player
 	var direction:= global_position.direction_to(player_node.global_position)
-	velocity = direction * SPEED_DEMON_MOVE_SPEED
+	velocity = direction * speed_demon_move_speed
 	move_and_slide()
 	
 	# tries to attack player once colliding with them
@@ -60,8 +53,8 @@ func _try_attack() -> void:
 		return
 	
 	if player_node.has_method("take_damage"):
-		player_node.take_damage(SPEED_DEMON_DMG)
-		speed_demon_atk_timer = SPEED_DEMON_ATK_CLD
+		player_node.take_damage(speed_demon_dmg_to_player)
+		speed_demon_atk_timer = speed_demon_atk_cld
 		
 func take_damage(amount: int) -> void:
 	if amount <= 0 or speed_demon_current_health <= 0 or is_queued_for_deletion():
@@ -75,6 +68,7 @@ func take_damage(amount: int) -> void:
 		
 	flash_hit()
 		
+# Causes red flash effect
 func flash_hit() -> void:
 	# Stop the previous flash if another hit arrives.
 	if hit_flash_tween != null and hit_flash_tween.is_valid():

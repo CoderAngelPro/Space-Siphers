@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bogtokplpjhqf"]
+
+[ext_resource type="Script" uid="uid://dge3bfa4iayop" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/Ranger/ss_enemy_ranger_bullet.gd" id="1_1xrjb"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_uk602"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_uk602"]
+radius = 9.999999
+
+[node name="SS_Ranger_Bullet" type="Area2D" unique_id=1961877164]
+script = ExtResource("1_1xrjb")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=786802564]
+texture = SubResource("PlaceholderTexture2D_uk602")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1115220156]
+scale = Vector2(0.1, 0.1)
+shape = SubResource("CircleShape2D_uk602")

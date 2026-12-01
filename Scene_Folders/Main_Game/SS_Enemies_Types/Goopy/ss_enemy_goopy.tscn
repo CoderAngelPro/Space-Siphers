@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cupxt5bv1bue5"]
 
-[ext_resource type="Script" uid="uid://dt8lpomajw0kl" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/ss_enemy_goopy.gd" id="1_kwd38"]
+[ext_resource type="Script" uid="uid://dt8lpomajw0kl" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/Goopy/ss_enemy_goopy.gd" id="1_kwd38"]
 [ext_resource type="Texture2D" uid="uid://bqnawt46xj14p" path="res://ImageLibrary/Enemy_Goopy/ss_goopy.png" id="2_kwd38"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t2nko"]
@@ -12,6 +12,10 @@ scale = Vector2(0.75, 0.75)
 collision_layer = 2
 collision_mask = 4
 script = ExtResource("1_kwd38")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=392274131]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_kwd38")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1714763255]
 scale = Vector2(0.75, 0.75)

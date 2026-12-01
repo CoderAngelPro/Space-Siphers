@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://b0fel0tir3u4s"]
 
-[ext_resource type="Script" uid="uid://5g3f0eopbpdq" path="res://rocket.gd" id="1_6qqlu"]
-[ext_resource type="Texture2D" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/projectiles/orb/orb_red/frame_00.png" id="2_frame"]
-[ext_resource type="Texture2D" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/projectiles/orb/orb_red/frame_01.png" id="3_frame"]
-[ext_resource type="Texture2D" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/projectiles/orb/orb_red/frame_02.png" id="4_frame"]
-[ext_resource type="Texture2D" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/projectiles/orb/orb_red/frame_03.png" id="5_frame"]
+[ext_resource type="Script" uid="uid://5g3f0eopbpdq" path="res://Scene_Folders/Main_Game/SS_Player_Weapon/rocket.gd" id="1_6qqlu"]
+[ext_resource type="Texture2D" uid="uid://8gagtiq5cfwk" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/projectiles/orb/orb_red/frame_00.png" id="2_frame"]
+[ext_resource type="Texture2D" uid="uid://bubwsr4t6ejth" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/projectiles/orb/orb_red/frame_01.png" id="3_frame"]
+[ext_resource type="Texture2D" uid="uid://1mr0muh5h84p" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/projectiles/orb/orb_red/frame_02.png" id="4_frame"]
+[ext_resource type="Texture2D" uid="uid://c0n8kv583f7cn" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/projectiles/orb/orb_red/frame_03.png" id="5_frame"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_animation"]
 animations = [{
@@ -21,7 +21,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("5_frame")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 20.0
 }]
@@ -33,8 +33,9 @@ size = Vector2(16, 6)
 collision_layer = 4
 collision_mask = 2
 script = ExtResource("1_6qqlu")
+splash_radius = 240.0
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=879515558]
 texture_filter = 1
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_animation")

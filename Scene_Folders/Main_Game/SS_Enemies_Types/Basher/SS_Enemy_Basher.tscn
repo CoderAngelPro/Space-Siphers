@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://q3uyqlvlrbpv"]
 
-[ext_resource type="Script" uid="uid://dwkdyvryfetvs" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/ss_enemy_basher.gd" id="1_ufu83"]
+[ext_resource type="Script" uid="uid://dwkdyvryfetvs" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/Basher/ss_enemy_basher.gd" id="1_ufu83"]
 [ext_resource type="Texture2D" uid="uid://ctmnmcirc5bmr" path="res://ImageLibrary/Enemy_Basher/Enemy_Basher_Placeholder.png" id="2_ufu83"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rc4wc"]
