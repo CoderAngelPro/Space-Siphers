@@ -210,7 +210,7 @@ patch_margin_bottom = 2
 [node name="LowHealthWarning" type="AnimatedSprite2D" parent="HUD" unique_id=557862666]
 visible = false
 texture_filter = 1
-position = Vector2(639.5, 80)
+position = Vector2(652, 80)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_warning")
 

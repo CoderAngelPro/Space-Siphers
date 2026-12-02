@@ -6,3 +6,4 @@ addons
 .codex
 .aws
 .agents
+export_presets.cfg

@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal defeated
+
 # Stats for Ranger; Max health increases as waves continue.
 @export var ranger_max_health: int = 100
 @export var ranger_move_speed: float = 180.0
@@ -108,6 +110,7 @@ func take_damage(amount: int) -> void:
 	if ranger_current_health <= 0:
 		if is_instance_valid(player_node):
 			player_node.add_experience(experience_reward)
+		defeated.emit()
 		queue_free()
 		return	
 		

@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal defeated
+
 # Stats for Mothership; Max health increases as waves continue.
 @export var mothership_max_health: int = 250
 @export var mothership_move_speed: float = 50.0
@@ -24,6 +26,7 @@ var player_node: CharacterBody2D
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	add_to_group("enemies")
+	add_to_group("motherships")
 	mothership_current_health = GameSettings.get_enemy_max_health(mothership_max_health)
 	mothership_spawner_timer = mothership_spawner_cld
 	player_node = get_node("/root/Game_Scene/SS_Player_Node") as CharacterBody2D
@@ -54,7 +57,11 @@ func _physics_process(delta: float) -> void:
 func spawn_enemy() -> void:
 	# Prevents spawning if the max enemy limit is reached.
 	var game:= get_parent()
-	if get_tree().get_nodes_in_group("enemies").size() >= game.max_enemy_limit:
+	if not game.active_wave:
+		return
+	
+	var alive_count: int = get_tree().get_nodes_in_group("enemies").size()
+	if alive_count >= game.max_enemy_limit:
 		return
 	
 	var selected_enemy: PackedScene
@@ -69,7 +76,7 @@ func spawn_enemy() -> void:
 		selected_enemy = GOOPY_SCENE
 		
 	var new_enemy:= selected_enemy.instantiate() as Node2D
-	get_parent().add_child(new_enemy)
+	game.add_child(new_enemy)
 	
 	var offset := Vector2.RIGHT.rotated(randf_range(0.0, TAU)) * 75.0
 	new_enemy.global_position = global_position + offset
@@ -81,6 +88,7 @@ func take_damage(amount: int) -> void:
 	if mothership_current_health <= 0:
 		if is_instance_valid(player_node):
 			player_node.add_experience(experience_reward)
+		defeated.emit()
 		queue_free()
 		return
 		
