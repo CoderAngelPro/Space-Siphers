@@ -5,7 +5,9 @@
 [ext_resource type="PackedScene" uid="uid://6itb4c4x2xvj" path="res://Scene_Folders/Arena/arena.tscn" id="4_yc37x"]
 [ext_resource type="Script" uid="uid://vmr3oita0g1e" path="res://Scene_Folders/Main_Game/ss_hud.gd" id="5_hud"]
 [ext_resource type="Texture2D" uid="uid://lj7fadwxofif" path="res://ImageLibrary/Weapons/gun.png" id="6_gun"]
+[ext_resource type="Texture2D" uid="uid://bo8klfh7ep4my" path="res://ImageLibrary/Enemy_Basher/ss_basher.png" id="6_hxw1c"]
 [ext_resource type="Texture2D" uid="uid://c42t5t5s1msi7" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/bar_frame_medium.png" id="7_bar_frame"]
+[ext_resource type="Texture2D" uid="uid://2im6llcoyb7y" path="res://ImageLibrary/Enemy_SpeedDemon/ss_speed_demon.png" id="7_hxw1c"]
 [ext_resource type="Texture2D" uid="uid://d1c83rormugir" path="res://ImageLibrary/Enemy_Space_Carrier/ss_space_carrier_temp.png" id="8_8yklh"]
 [ext_resource type="Texture2D" uid="uid://buruqj6xuh5qj" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/bar_fill_health.png" id="8_health"]
 [ext_resource type="Texture2D" uid="uid://sebp2g6j5neb" path="res://ImageLibrary/Enemy_Ranger/ss_enemy_ranger_temp.png" id="8_hxw1c"]
@@ -14,9 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://hf5d7nxk5usa" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/warning_banner/frame_00.png" id="11_warning"]
 [ext_resource type="Texture2D" uid="uid://crjyqhjoanard" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/warning_banner/frame_01.png" id="12_warning"]
 [ext_resource type="Texture2D" uid="uid://cfl2bj8scrd50" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/warning_banner/frame_02.png" id="13_warning"]
-[ext_resource type="Texture2D" uid="uid://ctmnmcirc5bmr" path="res://ImageLibrary/Enemy_Basher/Enemy_Basher_Placeholder.png" id="14_4bqpt"]
 [ext_resource type="Texture2D" uid="uid://dais0oakruxsj" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/warning_banner/frame_03.png" id="14_warning"]
-[ext_resource type="Texture2D" uid="uid://b6j3cuc0qxoiq" path="res://ImageLibrary/Enemy_SpeedDemon/SpeedDemon_Temp.png" id="15_bmsti"]
 [ext_resource type="Texture2D" uid="uid://bqnawt46xj14p" path="res://ImageLibrary/Enemy_Goopy/ss_goopy.png" id="16_goopy"]
 [ext_resource type="Script" uid="uid://slovj0see0pn" path="res://Scene_Folders/Main_Game/enemy_indicators.gd" id="17_indicators"]
 
@@ -76,11 +76,11 @@ metadata/enemy_script = "res://Scene_Folders/Main_Game/SS_Enemies_Types/Goopy/ss
 visible = false
 layout_mode = 0
 offset_left = 1056.0
-offset_top = 741.0
+offset_top = 625.0
 offset_right = 1364.0
-offset_bottom = 970.0
+offset_bottom = 974.0
 mouse_filter = 2
-texture = ExtResource("14_4bqpt")
+texture = ExtResource("6_hxw1c")
 expand_mode = 1
 metadata/enemy_script = "res://Scene_Folders/Main_Game/SS_Enemies_Types/Basher/ss_enemy_basher.gd"
 
@@ -90,9 +90,9 @@ layout_mode = 0
 offset_left = 1406.0
 offset_top = 698.0
 offset_right = 1746.0
-offset_bottom = 990.0
+offset_bottom = 1043.0
 mouse_filter = 2
-texture = ExtResource("15_bmsti")
+texture = ExtResource("7_hxw1c")
 expand_mode = 1
 metadata/enemy_script = "res://Scene_Folders/Main_Game/SS_Enemies_Types/Speed_Demon/ss_enemy_speed_demon.gd"
 
@@ -125,9 +125,9 @@ texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
 offset_left = 16.0
-offset_top = 471.0
+offset_top = 419.0
 offset_right = 316.0
-offset_bottom = 651.0
+offset_bottom = 599.0
 scale = Vector2(0.75, 0.75)
 mouse_filter = 2
 script = ExtResource("5_hud")
@@ -210,7 +210,7 @@ patch_margin_bottom = 2
 [node name="LowHealthWarning" type="AnimatedSprite2D" parent="HUD" unique_id=557862666]
 visible = false
 texture_filter = 1
-position = Vector2(639.5, 80)
+position = Vector2(673, 80)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_warning")
 

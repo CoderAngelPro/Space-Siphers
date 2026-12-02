@@ -51,7 +51,7 @@ func spawn_enemy() -> void:
 	elif spawn_roll <= 10:
 		selected_scene = SPEED_DEMON_SCENE
 	elif spawn_roll <= 12:
-		selected_scene = BASHER_SCENE
+		selected_scene = RANGER_SCENE
 	elif spawn_roll <= 14:
 		selected_scene = GOOPY_SCENE
 	else:
