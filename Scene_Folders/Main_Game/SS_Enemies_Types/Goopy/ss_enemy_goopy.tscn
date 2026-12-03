@@ -4,8 +4,8 @@
 [ext_resource type="Texture2D" uid="uid://bqnawt46xj14p" path="res://ImageLibrary/Enemy_Goopy/ss_goopy.png" id="2_kwd38"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t2nko"]
-radius = 203.85185
-height = 592.5925
+radius = 156.44446
+height = 535.70374
 
 [node name="SS_Enemy_Goopy" type="CharacterBody2D" unique_id=1570355629]
 scale = Vector2(0.75, 0.75)
@@ -14,16 +14,12 @@ collision_mask = 4
 script = ExtResource("1_kwd38")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=392274131]
-scale = Vector2(0.5, 0.5)
+scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_kwd38")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1714763255]
 scale = Vector2(0.75, 0.75)
-polygon = PackedVector2Array(-193.77779, -39.11111, -197.33333, -7.111111, -181.33333, 48, -96, 94.22222, 87.111115, 142.22223, 200.88889, 113.77778, 263.1111, 14.222222, 181.33333, -128, 94.22222, -170.66667, 0, -156.44444, -76.44444, -154.66667, -126.22222, -104.88889)
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=392274131]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_kwd38")
+polygon = PackedVector2Array(-208, -56.88889, -202.66667, -5.3333335, -199.11111, 40.88889, -108.44444, 69.333336, -30.222223, 101.333336, 67.55556, 126.22222, 174.22223, 94.22222, 208, 23.11111, 177.77779, -60.444447, 104.88889, -113.77778, 44.444447, -124.44444, -40.88889, -108.44444, -83.55556, -94.22222)
 
 [node name="DamageArea (Area2D)" type="Area2D" parent="." unique_id=1268066606]
 scale = Vector2(0.75, 0.75)
