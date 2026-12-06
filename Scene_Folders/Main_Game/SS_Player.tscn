@@ -35,11 +35,11 @@ editor_draw_screen = false
 [node name="Turret2D" parent="Weapons2D" unique_id=2108656172 instance=ExtResource("3_etjw2")]
 process_mode = 4
 visible = false
-damage = 35
+damage = 25
 
 [node name="Shotgun2D" parent="Weapons2D" unique_id=688299161 instance=ExtResource("4_f02as")]
 process_mode = 4
 visible = false
-damage = 45
+spread_angle_degrees = 10.0
 
 [node name="RocketLauncher2D" parent="Weapons2D" unique_id=300218318 instance=ExtResource("5_a6n6l")]

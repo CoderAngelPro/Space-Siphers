@@ -101,7 +101,7 @@ func add_experience(amount: int) -> void:
 	while player_experience >= experience_to_next_level:
 		player_experience -= experience_to_next_level
 		player_level += 1
-		heal(player_max_health)
+		heal(10)
 	experience_changed.emit(player_experience, experience_to_next_level)
 	
 func goopy_slowdown_effect() -> void:
