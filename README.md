@@ -1,13 +1,15 @@
-# SPACE SIPHERS
-### Rougelite sci-fi 2D shooter
-Explore and conquer the vast outer space filled with alien robots.
+# **Space Siphers**
+### **Rougelite sci-fi 2D shooter**
+Explore and conquer the vast outer space filled with alien robots.  
+![gameplay](https://github.com/CoderAngelPro/Space-Siphers/blob/master/Screenshot_2026-12-06_140216.png)
+<img src="https://github.com/CoderAngelPro/Space-Siphers/blob/master/Screenshot_2026-12-06_140103.png" alt="title" width="650">
 
-### GETTING STARTED
+### Getting Started
 Step 1. Download latest [Godot Engine Stable Release](https://godotengine.org/download/windows/).  
 Step 2. Find and download the proper file extensions inside repository releases.  
 Step 3. Run the correct file extension using Godot
 
-### CONTROLS
+### Controls
 W - Move Up  
 A - Move Left  
 S - Move Down  
@@ -16,5 +18,5 @@ Q - Swap to previous weapon.
 E - Swap to next weapon.  
 Esc - Return to menu
 
-### OBJECTIVE
+### Objective
 Developed using Godot Engine and maintained by Cosmik Coders, open-sourced using MIT license all rights reserved. 
