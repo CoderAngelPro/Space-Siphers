@@ -6,4 +6,5 @@ addons
 .codex
 .aws
 .agents
+.vscode
 export_presets.cfg

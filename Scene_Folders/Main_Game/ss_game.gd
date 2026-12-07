@@ -242,7 +242,10 @@ func _process(_delta: float) -> void:
 	if active_wave:
 		_check_wave_complete()
 
+func _on_player_died() -> void:
+	get_tree().change_scene_to_file("res://Scene_Folders/Main_Game/GameOver.tscn")
+
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if player.is_alive and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		get_tree().change_scene_to_file("res://Scene_Folders/Main_Menu/SS_Menu.tscn")

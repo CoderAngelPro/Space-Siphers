@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 signal health_changed(current: int, maximum: int)
+signal died
 signal experience_changed(current: int, maximum: int)
 signal weapon_changed(active_weapon: Node2D)
 
@@ -83,6 +84,7 @@ func take_damage(amount: int) -> void:
 		
 		weapons.hide()
 		weapons.process_mode = Node.PROCESS_MODE_DISABLED
+		died.emit()
 		return
 	flash_hit()
 

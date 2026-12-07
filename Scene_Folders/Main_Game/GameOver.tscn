@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scene_Folders/Main_Game/game_over.gd" id="1_screen"]
+[ext_resource type="Texture2D" path="res://ImageLibrary/Icons/GameOver.png" id="2_title"]
+[ext_resource type="Texture2D" path="res://ImageLibrary/Player_Ship/Background.jpg" id="3_space"]
+[ext_resource type="Theme" path="res://Scene_Folders/Main_Menu/pixel_menu_theme.tres" id="4_theme"]
+
+[node name="GameOver" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_theme")
+script = ExtResource("1_screen")
+
+[node name="Space" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+self_modulate = Color(0.32, 0.37, 0.5, 1)
+texture = ExtResource("3_space")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Center" type="AspectRatioContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.08
+anchor_top = 0.15
+anchor_right = 0.92
+anchor_bottom = 0.85
+ratio = 1.55
+
+[node name="Content" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleArt" type="TextureRect" parent="Center/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+texture_filter = 2
+mouse_filter = 2
+texture = ExtResource("2_title")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MainMenuButton" type="Button" parent="Center/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(196, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+text = "Main Menu"
+
+[connection signal="pressed" from="Center/Content/MainMenuButton" to="." method="_on_main_menu_pressed"]

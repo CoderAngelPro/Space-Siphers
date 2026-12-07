@@ -90,6 +90,16 @@ func _run() -> void:
 	var exp_bar: TextureProgressBar = hud.get_node("ExperienceBar")
 	var warning: AnimatedSprite2D = game.get_node("HUD/LowHealthWarning")
 	var reticle: Sprite2D = game.get_node("TargetReticle")
+	game.spawn_timer.stop()
+	game.grace_timer.stop()
+	game.active_wave = false
+	game.set_process(false)
+	for enemy: Node in get_nodes_in_group("enemies"):
+		enemy.free()
+	for packed: PackedScene in [game.BASHER_SCENE, game.GOOPY_SCENE]:
+		var instance := packed.instantiate() as Node2D
+		instance.process_mode = Node.PROCESS_MODE_DISABLED
+		game.add_child(instance)
 	player.set_physics_process(false)
 	for weapon: Node in player.weapons.get_children():
 		weapon.set_physics_process(false)
@@ -146,13 +156,13 @@ func _run() -> void:
 	await _settle()
 	_check(reticle.visible, "Reticle can reacquire another valid enemy")
 	player.take_damage(1000)
-	await _settle()
-	_check(is_zero_approx(hp_bar.value), "Death empties the native HP bar")
-	_check(not warning.visible and not warning.is_playing(), "Death hides the warning")
-	_check(not reticle.visible, "Death hides the target reticle")
-
+	_check(player.player_current_health == 0 and not player.is_alive, "Lethal damage reaches zero HP before leaving gameplay")
+	await scene_changed
+	_check(current_scene.scene_file_path == "res://Scene_Folders/Main_Game/GameOver.tscn", "Death opens the standalone Game Over scene")
+	_check(not is_instance_valid(hp_bar) and not is_instance_valid(warning) and not is_instance_valid(reticle), "Game Over removes the previous HUD, warning and reticle")
+	var game_over: Node = current_scene
 	current_scene = null
-	game.free()
+	game_over.free()
 	finished = true
 	print("Pixel UI verification: %d checks, %d failures" % [checks, failures.size()])
 	quit(0 if failures.is_empty() else 1)

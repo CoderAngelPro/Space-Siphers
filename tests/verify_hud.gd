@@ -80,6 +80,18 @@ func _run() -> void:
 	var player: CharacterBody2D = game.get_node("SS_Player_Node")
 	var hud: Control = game.get_node("HUD/Status")
 	var camera: Camera2D = player.get_node("Camera2D")
+	game.spawn_timer.stop()
+	game.grace_timer.stop()
+	game.active_wave = false
+	game.set_process(false)
+	for enemy: Node in get_nodes_in_group("enemies"):
+		enemy.free()
+	var combat_enemies: Array[CharacterBody2D] = []
+	for packed: PackedScene in [game.BASHER_SCENE, game.GOOPY_SCENE, game.SPEED_DEMON_SCENE]:
+		var instance := packed.instantiate() as Node2D
+		instance.process_mode = Node.PROCESS_MODE_DISABLED
+		game.add_child(instance)
+		combat_enemies.append(instance if instance is CharacterBody2D else instance.get_node("Speed_Demon_Indv"))
 	# Freeze combat actors while leaving the HUD, tweens and input active.
 	player.set_physics_process(false)
 	for enemy: Node in get_nodes_in_group("enemies"):
@@ -146,11 +158,6 @@ func _run() -> void:
 	_check(player.player_current_health == 100, "Healing clamps and nonpositive damage or healing is ignored")
 	_check(is_equal_approx(hud.health_ratio, 1.0), "HP bar remains bounded at full health")
 
-	var combat_enemies: Array[CharacterBody2D] = [
-		game.get_node("SS_Enemies/SS_Enemy_Basher"),
-		game.get_node("SS_Enemies/SS_Enemy_Goopy"),
-		game.get_node("SS_Enemies/SS_Enemy_SpeedDemon").get_child(0)
-	]
 	var goopy_scene_path: String = combat_enemies[1].scene_file_path
 	for enemy: CharacterBody2D in combat_enemies:
 		var experience_before: int = player.player_experience
@@ -165,7 +172,7 @@ func _run() -> void:
 		_check(false, "Goopy scene loads for sacrifice verification")
 	else:
 		var sacrificed_goopy: CharacterBody2D = goopy_scene.instantiate()
-		game.get_node("SS_Enemies").add_child(sacrificed_goopy)
+		game.add_child(sacrificed_goopy)
 		sacrificed_goopy.set_physics_process(false)
 		sacrificed_goopy._try_attack()
 		_check(sacrificed_goopy.is_queued_for_deletion(), "Goopy still sacrifices itself on attack")
@@ -184,12 +191,8 @@ func _run() -> void:
 
 	var final_weapon: Node2D = player.get_active_weapon()
 	player.take_damage(1000)
-	await _settle()
 	_check(not player.is_alive and player.player_current_health == 0, "Lethal damage clamps HP to zero")
-	_check(is_zero_approx(hud.health_ratio), "Death empties the HP bar")
 	_check(not player.weapons.can_process() and not player.weapons.visible, "Death disables and hides weapons")
-	await _press_key(KEY_E)
-	await _press_key(KEY_Q)
 	player.cycle_weapons(1)
 	player.heal(100)
 	player.add_experience(10)
@@ -197,9 +200,12 @@ func _run() -> void:
 	_check(player.get_active_weapon() == final_weapon, "Weapons cannot cycle after death")
 	_check(player.player_current_health == 0, "Dead player cannot be healed or take further damage")
 	_check(player.player_experience == 50, "Dead player cannot gain EXP")
-
+	await scene_changed
+	_check(current_scene.scene_file_path == "res://Scene_Folders/Main_Game/GameOver.tscn", "Death transitions to the dedicated Game Over screen")
+	_check(not is_instance_valid(game) and not is_instance_valid(hud), "Game Over frees the old world and HUD")
+	var game_over: Node = current_scene
 	current_scene = null
-	game.free()
+	game_over.free()
 	finished = true
 	print("HUD verification: %d checks, %d failures" % [checks, failures.size()])
 	quit(0 if failures.is_empty() else 1)
