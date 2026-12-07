@@ -12,7 +12,6 @@ ranger_retreat_distance = 500.0
 ranger_approach_distance = 750.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=450382705]
-rotation = 1.5707964
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("2_ypahl")
 

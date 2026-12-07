@@ -1,7 +1,6 @@
 extends CharacterBody2D
 
 signal health_changed(current: int, maximum: int)
-signal died
 signal experience_changed(current: int, maximum: int)
 signal weapon_changed(active_weapon: Node2D)
 
@@ -81,11 +80,12 @@ func take_damage(amount: int) -> void:
 		velocity = Vector2.ZERO
 		set_physics_process(false)
 		set_process_unhandled_input(false)
-		
+
 		weapons.hide()
 		weapons.process_mode = Node.PROCESS_MODE_DISABLED
-		died.emit()
+		_show_game_over.call_deferred()
 		return
+
 	flash_hit()
 
 
@@ -157,3 +157,11 @@ func _select_weapon(index: int) -> void:
 		weapon.visible = selected
 		weapon.process_mode = Node.PROCESS_MODE_INHERIT if selected else Node.PROCESS_MODE_DISABLED
 	weapon_changed.emit(get_active_weapon())
+
+func _show_game_over() -> void:
+	var error := get_tree().change_scene_to_file(
+		"res://Scene_Folders/Game_Over/game_over.tscn"
+	)
+
+	if error != OK:
+		push_error("Unable to open Game Over: %s" % error_string(error))

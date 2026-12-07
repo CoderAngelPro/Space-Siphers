@@ -51,9 +51,9 @@ func _physics_process(delta: float) -> void:
 		
 	# Flips sprite based on player x-axis position
 	if player_node.global_position.x < global_position.x:
-		ranger_sprite.flip_h = false
-	elif player_node.global_position.x > global_position.x:
 		ranger_sprite.flip_h = true
+	elif player_node.global_position.x > global_position.x:
+		ranger_sprite.flip_h = false
 	
 	# Flips muzzle to match sprite
 	ranger_muzzle.position = ranger_muzzle_offset
