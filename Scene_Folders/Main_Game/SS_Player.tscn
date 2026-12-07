@@ -22,14 +22,21 @@ scale = Vector2(60, 60)
 polygon = PackedVector2Array(-1.9833335, 1.6500001, -1.3333334, 0.4166667, -0.8166667, 0.050000004, -0.75000006, -0.26666668, 0.21666668, -1.6333334, 1.0833334, -0.25, 1.3666668, 0.116666675, 1.7666668, 0.5, 2.3000002, 1.7666668, 1.2833334, 2.0666668, 0.48333335, 2.6333334, -0.050000004, 2.65, -1.0500001, 2.1666667)
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1623775827]
+z_as_relative = false
+enabled = true
 zoom = Vector2(0.5, 0.5)
+limit_enabled = true
+limit_left = -4000
+limit_top = -4000
+limit_right = 4000
+limit_bottom = 4000
+editor_draw_screen = false
 
 [node name="Weapons2D" type="Node2D" parent="." unique_id=1308684705]
 
 [node name="Turret2D" parent="Weapons2D" unique_id=2108656172 instance=ExtResource("3_etjw2")]
 process_mode = 4
 visible = false
-weapon_type = 2
 
 [node name="Shotgun2D" parent="Weapons2D" unique_id=688299161 instance=ExtResource("4_f02as")]
 process_mode = 4
