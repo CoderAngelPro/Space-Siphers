@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scene_Folders/Main_Game/FX/pixel_effect.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/explosions/explosion_32_orange/frame_00.png" id="2_frame"]
+[ext_resource type="Texture2D" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/explosions/explosion_32_orange/frame_01.png" id="3_frame"]
+[ext_resource type="Texture2D" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/explosions/explosion_32_orange/frame_02.png" id="4_frame"]
+[ext_resource type="Texture2D" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/explosions/explosion_32_orange/frame_03.png" id="5_frame"]
+[ext_resource type="Texture2D" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/explosions/explosion_32_orange/frame_04.png" id="6_frame"]
+[ext_resource type="Texture2D" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/explosions/explosion_32_orange/frame_05.png" id="7_frame"]
+[ext_resource type="Texture2D" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/explosions/explosion_32_orange/frame_06.png" id="8_frame"]
+[ext_resource type="Texture2D" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/explosions/explosion_32_orange/frame_07.png" id="9_frame"]
+[ext_resource type="Texture2D" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/explosions/explosion_32_orange/frame_08.png" id="10_frame"]
+[ext_resource type="Texture2D" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/explosions/explosion_32_orange/frame_09.png" id="11_frame"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_animation"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_frame")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_frame")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_frame")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_frame")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_frame")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_frame")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_frame")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_frame")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_frame")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_frame")
+}],
+"loop": false,
+"name": &"default",
+"speed": 16.0
+}]
+
+[node name="OrangeExplosion" type="AnimatedSprite2D"]
+z_index = 1
+texture_filter = 1
+scale = Vector2(1, 1)
+sprite_frames = SubResource("SpriteFrames_animation")
+autoplay = "default"
+script = ExtResource("1_script")
