@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://dkwgp11bqwrhx"]
+
+[ext_resource type="Texture2D" uid="uid://boa78rvsmxs8a" path="res://ImageLibrary/Player_Ship/Background.jpg" id="1_ajnvh"]
+[ext_resource type="Script" uid="uid://csysvnp0p4ys6" path="res://Scene_Folders/Game_Over/game_over.gd" id="1_ssrj1"]
+[ext_resource type="Texture2D" uid="uid://cbb634g232ook" path="res://ImageLibrary/game_over.png" id="2_f1jlf"]
+[ext_resource type="Texture2D" uid="uid://bi2p5mvdx0co2" path="res://ImageLibrary/Asset_Packs/Nebulatch_Lite/png/2x/button_medium_normal.png" id="3_ssrj1"]
+[ext_resource type="Texture2D" uid="uid://c3dqdu6kyartp" path="res://ImageLibrary/Asset_Packs/Nebulatch_Lite/png/2x/button_medium_pressed.png" id="5_1r26n"]
+[ext_resource type="Texture2D" uid="uid://c5333y3p4jf8s" path="res://ImageLibrary/Asset_Packs/Nebulatch_Lite/png/2x/button_medium_hover.png" id="6_tijdr"]
+[ext_resource type="Texture2D" uid="uid://pkj24cksk37q" path="res://ImageLibrary/Asset_Packs/Nebulatch_Lite/png/2x/button_medium_disabled.png" id="7_s51ah"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h3fu1"]
+content_margin_left = 22.0
+content_margin_top = 12.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+texture = ExtResource("3_ssrj1")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5ly5x"]
+content_margin_left = 22.0
+content_margin_top = 12.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+texture = ExtResource("5_1r26n")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1rblq"]
+content_margin_left = 22.0
+content_margin_top = 12.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+texture = ExtResource("6_tijdr")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6l0ff"]
+content_margin_left = 22.0
+content_margin_top = 12.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+texture = ExtResource("5_1r26n")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gtwv1"]
+content_margin_left = 22.0
+content_margin_top = 12.0
+content_margin_right = 22.0
+content_margin_bottom = 12.0
+texture = ExtResource("7_s51ah")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f4e44"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.64, 0.94, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+expand_margin_left = 3.0
+expand_margin_top = 3.0
+expand_margin_right = 3.0
+expand_margin_bottom = 3.0
+
+[node name="GameOver" type="Control" unique_id=1145411130]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_ssrj1")
+
+[node name="Background" type="TextureRect" parent="." unique_id=1197818090]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_ajnvh")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="BackdropTint" type="ColorRect" parent="." unique_id=580096096]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 720.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.015, 0.02, 0.07, 0.24)
+
+[node name="GameOverImage" type="TextureRect" parent="." unique_id=1297946119]
+layout_mode = 0
+offset_left = 276.0
+offset_top = 70.0
+offset_right = 876.0
+offset_bottom = 408.0
+texture = ExtResource("2_f1jlf")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayAgainButton" type="Button" parent="." unique_id=449869710]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 0
+offset_left = 416.0
+offset_top = 440.0
+offset_right = 736.0
+offset_bottom = 496.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.87, 0.35, 1)
+theme_override_colors/font_focus_color = Color(1, 0.87, 0.35, 1)
+theme_override_colors/font_pressed_color = Color(0.035, 0.08, 0.12, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.35, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_h3fu1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5ly5x")
+theme_override_styles/hover = SubResource("StyleBoxTexture_1rblq")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_6l0ff")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_gtwv1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_f4e44")
+text = "Play Again"
+
+[node name="MainMenuButton" type="Button" parent="." unique_id=1837239345]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 0
+offset_left = 416.0
+offset_top = 514.0
+offset_right = 736.0
+offset_bottom = 570.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 0.87, 0.35, 1)
+theme_override_colors/font_focus_color = Color(1, 0.87, 0.35, 1)
+theme_override_colors/font_pressed_color = Color(0.035, 0.08, 0.12, 1)
+theme_override_colors/font_hover_color = Color(1, 0.87, 0.35, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxTexture_h3fu1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5ly5x")
+theme_override_styles/hover = SubResource("StyleBoxTexture_1rblq")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_6l0ff")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_gtwv1")
+theme_override_styles/focus = SubResource("StyleBoxFlat_f4e44")
+text = "Return to Main Menu"
