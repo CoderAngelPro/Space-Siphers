@@ -1,29 +1,31 @@
 [gd_scene format=3 uid="uid://q3uyqlvlrbpv"]
 
 [ext_resource type="Script" uid="uid://dwkdyvryfetvs" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/Basher/ss_enemy_basher.gd" id="1_ufu83"]
-[ext_resource type="Texture2D" uid="uid://ctmnmcirc5bmr" path="res://ImageLibrary/Enemy_Basher/Enemy_Basher_Placeholder.png" id="2_ufu83"]
+[ext_resource type="Texture2D" uid="uid://bo8klfh7ep4my" path="res://ImageLibrary/Enemy_Basher/ss_basher.png" id="2_7jl5s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rc4wc"]
-size = Vector2(330, 240)
+size = Vector2(126.719986, 168.95999)
 
 [node name="SS_Enemy_Basher" type="CharacterBody2D" unique_id=1641955729]
 position = Vector2(0, -8)
-scale = Vector2(0.5, 0.5)
+scale = Vector2(1.25, 1.25)
 collision_layer = 2
 collision_mask = 4
 script = ExtResource("1_ufu83")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=735097084]
-scale = Vector2(0.5, 0.5)
-texture = ExtResource("2_ufu83")
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2_7jl5s")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=791908539]
-scale = Vector2(0.5, 0.5)
-polygon = PackedVector2Array(-150, 242, -151, 182, -330, 182, -329, 0, -272, 0, -271, -60, -212, -59, -211, -240, 210, -240, 210, -59, 269, -60, 271, 0, 330, -1, 330, 180, 150, 181, 151, 240)
+position = Vector2(-10, 10)
+scale = Vector2(0.36, 0.36)
+polygon = PackedVector2Array(-141.59999, 272.79996, -80.799995, 205.59999, -131.99998, 90.399994, -179.99998, 42.399998, -194.4, 3.999999, -195.99998, -23.199999, -183.19998, -67.99999, -165.59999, -91.99999, -130.4, -119.19999, -108, -132, -85, -188.33333, -104.799995, -311.19998, -11.666664, -261.66666, 8, -236, 84, -212, 90.399994, -234.39998, 200.79999, -187.99998, 242.4, -85.59999, 168.79999, -106.399994, 168, -40, 148.33333, 81.666664, 228.33333, 114.99999, 187.99998, 208.79999, 88.799995, 243.99998, 72, 236, 4, 264, -31.666664, 258.3333)
 
 [node name="DamageArea (Area2D)" type="Area2D" parent="." unique_id=246003373]
+scale = Vector2(1.25, 1.25)
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea (Area2D)" unique_id=1166674266]
-position = Vector2(1, 0)
+position = Vector2(-3.0517577e-07, 1.9199982)
 shape = SubResource("RectangleShape2D_rc4wc")

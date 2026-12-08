@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal defeated
+
 # Stats for Ranger; Max health increases as waves continue.
 @export var ranger_max_health: int = 100
 @export var ranger_move_speed: float = 180.0
@@ -49,9 +51,9 @@ func _physics_process(delta: float) -> void:
 		
 	# Flips sprite based on player x-axis position
 	if player_node.global_position.x < global_position.x:
-		ranger_sprite.flip_h = false
-	elif player_node.global_position.x > global_position.x:
 		ranger_sprite.flip_h = true
+	elif player_node.global_position.x > global_position.x:
+		ranger_sprite.flip_h = false
 	
 	# Flips muzzle to match sprite
 	ranger_muzzle.position = ranger_muzzle_offset
@@ -108,6 +110,7 @@ func take_damage(amount: int) -> void:
 	if ranger_current_health <= 0:
 		if is_instance_valid(player_node):
 			player_node.add_experience(experience_reward)
+		defeated.emit()
 		queue_free()
 		return	
 		

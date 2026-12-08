@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://ll0ay7hsapfi"]
 
-[ext_resource type="Texture2D" uid="uid://b6j3cuc0qxoiq" path="res://ImageLibrary/Enemy_SpeedDemon/SpeedDemon_Temp.png" id="1_e7hhs"]
 [ext_resource type="Script" uid="uid://18bgritohr5j" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/Speed_Demon/ss_enemy_speed_demon.gd" id="1_nm127"]
+[ext_resource type="Texture2D" uid="uid://2im6llcoyb7y" path="res://ImageLibrary/Enemy_SpeedDemon/ss_speed_demon.png" id="2_34qhb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_e7hhs"]
-size = Vector2(542.8148, 490.66666)
+size = Vector2(592.6545, 455.24683)
 
 [node name="SS_Enemy_SpeedDemon" type="Node2D" unique_id=764777493]
 position = Vector2(423, -276)
@@ -17,18 +17,18 @@ collision_mask = 8
 script = ExtResource("1_nm127")
 
 [node name="Sprite2D" type="Sprite2D" parent="Speed_Demon_Indv" unique_id=1687795953]
-scale = Vector2(0.6, 0.6)
-texture = ExtResource("1_e7hhs")
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("2_34qhb")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Speed_Demon_Indv" unique_id=1805096663]
 scale = Vector2(0.6, 0.6)
-polygon = PackedVector2Array(-134, 185, 134, 186, 203, -19, 203, -139, 54, -184, -58, -185, -202, -140, -204, -20)
+polygon = PackedVector2Array(-60.18518, 138.8888, 13.888916, 148.14807, 152.77771, 69.444336, 185.18518, 18.518433, 152.77771, -41.666748, 23.148193, -115.74072, -60.18518, -120.37036, -143.51855, -101.85193, -166.66663, 13.888794, -148.1482, 124.99988)
 
 [node name="DamageArea (Area2D)" type="Area2D" parent="Speed_Demon_Indv" unique_id=485710057]
 scale = Vector2(0.6, 0.6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Speed_Demon_Indv/DamageArea (Area2D)" unique_id=2122245491]
-position = Vector2(0.8888872, -0.88889056)
+position = Vector2(9.259277, 10.6553955)
 scale = Vector2(0.6, 0.6)
 shape = SubResource("RectangleShape2D_e7hhs")
 
@@ -39,18 +39,18 @@ collision_mask = 8
 script = ExtResource("1_nm127")
 
 [node name="Sprite2D" type="Sprite2D" parent="Speed_Demon_Indv2" unique_id=1580611572]
-scale = Vector2(0.6, 0.6)
-texture = ExtResource("1_e7hhs")
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("2_34qhb")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Speed_Demon_Indv2" unique_id=371117152]
 scale = Vector2(0.6, 0.6)
-polygon = PackedVector2Array(-134, 185, 134, 186, 203, -19, 203, -139, 54, -184, -58, -185, -202, -140, -204, -20)
+polygon = PackedVector2Array(-152.77771, 120.37036, -60.18518, 138.8888, 13.888916, 148.14807, 148.14807, 74.073975, 180.55554, 18.518433, 148.14807, -41.666748, 23.148193, -120.37036, -60.18518, -120.37036, -143.51855, -106.48157, -166.66663, 13.888794)
 
 [node name="DamageArea (Area2D)" type="Area2D" parent="Speed_Demon_Indv2" unique_id=1607060943]
 scale = Vector2(0.6, 0.6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Speed_Demon_Indv2/DamageArea (Area2D)" unique_id=1210326776]
-position = Vector2(0.8888872, -0.88889056)
+position = Vector2(9.259, 10.655)
 scale = Vector2(0.6, 0.6)
 shape = SubResource("RectangleShape2D_e7hhs")
 
@@ -61,17 +61,17 @@ collision_mask = 8
 script = ExtResource("1_nm127")
 
 [node name="Sprite2D" type="Sprite2D" parent="Speed_Demon_Indv3" unique_id=1501617660]
-scale = Vector2(0.6, 0.6)
-texture = ExtResource("1_e7hhs")
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("2_34qhb")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Speed_Demon_Indv3" unique_id=2070847571]
 scale = Vector2(0.6, 0.6)
-polygon = PackedVector2Array(-134, 185, 134, 186, 203, -19, 203, -139, 54, -184, -58, -185, -202, -140, -204, -20)
+polygon = PackedVector2Array(-152.77771, 120.37036, -60.18518, 143.51843, 13.888916, 148.14807, 148.14807, 74.073975, 180.55554, 18.518433, 152.77771, -37.03711, 23.148193, -120.37036, -55.555542, -120.37036, -148.1482, -106.48157, -171.29626, 13.888794)
 
 [node name="DamageArea (Area2D)" type="Area2D" parent="Speed_Demon_Indv3" unique_id=809474812]
 scale = Vector2(0.6, 0.6)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Speed_Demon_Indv3/DamageArea (Area2D)" unique_id=1627448272]
-position = Vector2(0.8888872, -0.88889056)
+position = Vector2(9.259, 10.655)
 scale = Vector2(0.6, 0.6)
 shape = SubResource("RectangleShape2D_e7hhs")

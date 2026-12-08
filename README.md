@@ -20,3 +20,15 @@ Esc - Return to menu
 
 ### Objective
 Developed using Godot Engine and maintained by Cosmik Coders, open-sourced using MIT license all rights reserved. 
+
+### Weapons: 
+Single Target Machine Gun - fast firing turret, single targetting
+Spreadshot Shotgun - even paced firing, allows for high damage or multiple enemy hits
+Rocketeer - slow firing rocket launcher, deals splash damage, best for clusters of enemies
+
+### Enemies:
+Basher: Standard enemy, melee damage dealer
+Speed Demon: Spawn in groups, fastest enemy, melee damage dealer
+Goopy: Green slimy alien that slows the player down by touch
+Ranger: Shoots at the player, trying to keep a distance at all times
+Mothership: Spawns other enemies while being mobile.

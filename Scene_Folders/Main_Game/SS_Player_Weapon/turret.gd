@@ -68,7 +68,9 @@ func shoot() -> void:
 	match weapon_type:
 		WeaponType.SHOTGUN:
 			spawn_projectile(-spread_angle_degrees)
+			spawn_projectile(-0.5 * spread_angle_degrees)
 			spawn_projectile(0.0)
+			spawn_projectile(0.5 * spread_angle_degrees)
 			spawn_projectile(spread_angle_degrees)
 
 		WeaponType.SINGLE, WeaponType.ROCKET:

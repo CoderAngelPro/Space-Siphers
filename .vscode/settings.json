@@ -3,5 +3,7 @@
     "godotTools.lsp.headless": true,
     "editor.fontSize": 15,
     "files.autoSave": "onFocusChange",
-    "editor.wordWrap": "on"
+    "editor.wordWrap": "on",
+    "editor.minimap.enabled": false,
+    "editor.minimap.autohide": "mouseover"
 }

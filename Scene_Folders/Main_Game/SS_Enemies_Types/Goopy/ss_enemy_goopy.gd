@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal defeated
+
 # Stats for Goopy; Max health increases as waves continue.
 @export var goopy_max_health: int = 100
 @export var goopy_move_speed: float = 120.0
@@ -54,6 +56,7 @@ func _try_attack() -> void:
 	if player_node.has_method("goopy_slowdown_effect"):
 		player_node.goopy_slowdown_effect()
 		goopy_atk_timer = goopy_atk_cld
+		defeated.emit()
 		queue_free()
 		
 func take_damage(amount: int) -> void:
@@ -63,6 +66,7 @@ func take_damage(amount: int) -> void:
 	if goopy_current_health <= 0:
 		if is_instance_valid(player_node):
 			player_node.add_experience(experience_reward)
+		defeated.emit()
 		queue_free()
 		return
 		

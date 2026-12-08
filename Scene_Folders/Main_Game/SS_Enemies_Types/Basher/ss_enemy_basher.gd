@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal defeated
+
 # Stats for Basher; Max health increases as waves continue.
 @export var basher_max_health: int = 100
 @export var basher_move_speed: float = 120.0
@@ -63,6 +65,7 @@ func take_damage(amount: int) -> void:
 	if basher_current_health <= 0:
 		if is_instance_valid(player_node):
 			player_node.add_experience(experience_reward)
+		defeated.emit()
 		queue_free()
 		return
 		

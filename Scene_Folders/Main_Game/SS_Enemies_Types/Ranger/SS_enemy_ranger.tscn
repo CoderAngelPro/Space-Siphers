@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ba5qee78mbgcy"]
 
 [ext_resource type="Script" uid="uid://xoxha7lk17je" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/Ranger/ss_enemy_ranger.gd" id="1_x4i06"]
-[ext_resource type="Texture2D" uid="uid://sebp2g6j5neb" path="res://ImageLibrary/Enemy_Ranger/ss_enemy_ranger_temp.png" id="2_006vn"]
+[ext_resource type="Texture2D" uid="uid://b5u2uie8ehwlg" path="res://ImageLibrary/Enemy_Ranger/SpaceRanger.png" id="2_ypahl"]
 
 [node name="SS_Enemy_Ranger" type="CharacterBody2D" unique_id=1452386386]
 scale = Vector2(0.6, 0.6)
@@ -13,11 +13,13 @@ ranger_approach_distance = 750.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=450382705]
 scale = Vector2(0.6, 0.6)
-texture = ExtResource("2_006vn")
+texture = ExtResource("2_ypahl")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=80732123]
+position = Vector2(11.666665, -46.666664)
+rotation = 1.5707964
 scale = Vector2(0.6, 0.6)
-polygon = PackedVector2Array(-313.88892, 33.333336, -313.88892, -8.333334, -283.33334, -38.88889, -52.77778, -33.333336, 33.333336, -144.44446, 175.00002, -255.55557, 219.44446, -247.22223, 288.88892, 5.555556, 327.7778, 75, 325.00003, 191.66667, 288.88892, 258.33334, -66.66667, 261.1111, -91.66667, 88.88889, -263.88892, 88.88889)
+polygon = PackedVector2Array(-24.999847, 27.77774, -11.110954, -213.88895, 16.666824, -236.11116, 122.22238, -238.88895, 150.00015, -205.5556, 169.44461, 24.999964, 347.22238, 197.22218, 350.00015, 244.44441, -5.555397, 241.66664, -194.4443, 236.11108, -197.22208, 202.77774)
 
 [node name="Muzzle2D" type="Marker2D" parent="." unique_id=818386024]
-position = Vector2(-178.33333, 10)
+position = Vector2(25, -5)

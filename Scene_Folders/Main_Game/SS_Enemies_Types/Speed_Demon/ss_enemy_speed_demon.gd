@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+signal defeated
+
 # Stats for Speed Demon; Max health increases as waves continue.
 @export var speed_demon_max_health: int = 50
 @export var speed_demon_move_speed: float = 150.0
@@ -63,6 +65,7 @@ func take_damage(amount: int) -> void:
 	if speed_demon_current_health <= 0:
 		if is_instance_valid(player_node):
 			player_node.add_experience(experience_reward)
+		defeated.emit()
 		queue_free()
 		return
 		

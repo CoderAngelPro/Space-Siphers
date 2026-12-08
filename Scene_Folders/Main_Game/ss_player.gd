@@ -80,10 +80,12 @@ func take_damage(amount: int) -> void:
 		velocity = Vector2.ZERO
 		set_physics_process(false)
 		set_process_unhandled_input(false)
-		
+
 		weapons.hide()
 		weapons.process_mode = Node.PROCESS_MODE_DISABLED
+		_show_game_over.call_deferred()
 		return
+
 	flash_hit()
 
 
@@ -101,6 +103,7 @@ func add_experience(amount: int) -> void:
 	while player_experience >= experience_to_next_level:
 		player_experience -= experience_to_next_level
 		player_level += 1
+		heal(10)
 	experience_changed.emit(player_experience, experience_to_next_level)
 	
 func goopy_slowdown_effect() -> void:
@@ -154,3 +157,11 @@ func _select_weapon(index: int) -> void:
 		weapon.visible = selected
 		weapon.process_mode = Node.PROCESS_MODE_INHERIT if selected else Node.PROCESS_MODE_DISABLED
 	weapon_changed.emit(get_active_weapon())
+
+func _show_game_over() -> void:
+	var error := get_tree().change_scene_to_file(
+		"res://Scene_Folders/Game_Over/game_over.tscn"
+	)
+
+	if error != OK:
+		push_error("Unable to open Game Over: %s" % error_string(error))
