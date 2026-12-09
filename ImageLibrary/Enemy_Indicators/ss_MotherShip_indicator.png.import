@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://e2iqsncfc81n"
-path="res://.godot/imported/SpaceCarrier_Indicator.png-b019bd84b98ec70c62ab11ef3edf0f5b.ctex"
+uid="uid://btdj618xpe874"
+path="res://.godot/imported/ss_MotherShip_indicator.png-70a89cc48025e63814b23d392e37955c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ImageLibrary/Enemy_Indicators/SpaceCarrier_Indicator.png"
-dest_files=["res://.godot/imported/SpaceCarrier_Indicator.png-b019bd84b98ec70c62ab11ef3edf0f5b.ctex"]
+source_file="res://ImageLibrary/Enemy_Indicators/ss_MotherShip_indicator.png"
+dest_files=["res://.godot/imported/ss_MotherShip_indicator.png-70a89cc48025e63814b23d392e37955c.ctex"]
 
 [params]
 

@@ -12,19 +12,18 @@
 [ext_resource type="Texture2D" uid="uid://hf5d7nxk5usa" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/warning_banner/frame_00.png" id="11_warning"]
 [ext_resource type="Texture2D" uid="uid://crjyqhjoanard" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/warning_banner/frame_01.png" id="12_warning"]
 [ext_resource type="Texture2D" uid="uid://cfl2bj8scrd50" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/warning_banner/frame_02.png" id="13_warning"]
+[ext_resource type="Texture2D" uid="uid://btdj618xpe874" path="res://ImageLibrary/Enemy_Indicators/ss_MotherShip_indicator.png" id="14_b24cb"]
 [ext_resource type="Texture2D" uid="uid://dais0oakruxsj" path="res://ImageLibrary/Asset_Packs/Pixel_Shmup_Kit_Lite/willosuna_shmup/x1/ui/warning_banner/frame_03.png" id="14_warning"]
 [ext_resource type="Script" uid="uid://slovj0see0pn" path="res://Scene_Folders/Main_Game/enemy_indicators.gd" id="17_indicators"]
-
-[ext_resource type="Script" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/Basher/ss_enemy_basher.gd" id="type_Basher"]
-[ext_resource type="Texture2D" path="res://ImageLibrary/Enemy_Indicators/Basher_Indicator.png" id="badge_Basher"]
-[ext_resource type="Script" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/Goopy/ss_enemy_goopy.gd" id="type_Goopy"]
-[ext_resource type="Texture2D" path="res://ImageLibrary/Enemy_Indicators/Goopy_Indicator.png" id="badge_Goopy"]
-[ext_resource type="Script" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/Ranger/ss_enemy_ranger.gd" id="type_Ranger"]
-[ext_resource type="Texture2D" path="res://ImageLibrary/Enemy_Indicators/Ranger_Indicator.png" id="badge_Ranger"]
-[ext_resource type="Script" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/Speed_Demon/ss_enemy_speed_demon.gd" id="type_SpeedDemon"]
-[ext_resource type="Texture2D" path="res://ImageLibrary/Enemy_Indicators/SpeedDemon_Indicator.png" id="badge_SpeedDemon"]
-[ext_resource type="Script" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/Mothership/ss_enemy_mothership.gd" id="type_Mothership"]
-[ext_resource type="Texture2D" path="res://ImageLibrary/Enemy_Indicators/SpaceCarrier_Indicator.png" id="badge_Mothership"]
+[ext_resource type="Texture2D" uid="uid://bsar4jcp6xk1j" path="res://ImageLibrary/Enemy_Indicators/Basher_Indicator.png" id="badge_Basher"]
+[ext_resource type="Texture2D" uid="uid://dt0ftvvk8hdwx" path="res://ImageLibrary/Enemy_Indicators/Goopy_Indicator.png" id="badge_Goopy"]
+[ext_resource type="Texture2D" uid="uid://dfm66nb1rkfom" path="res://ImageLibrary/Enemy_Indicators/Ranger_Indicator.png" id="badge_Ranger"]
+[ext_resource type="Texture2D" uid="uid://c1a57md8qqp4v" path="res://ImageLibrary/Enemy_Indicators/SpeedDemon_Indicator.png" id="badge_SpeedDemon"]
+[ext_resource type="Script" uid="uid://dwkdyvryfetvs" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/Basher/ss_enemy_basher.gd" id="type_Basher"]
+[ext_resource type="Script" uid="uid://dt8lpomajw0kl" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/Goopy/ss_enemy_goopy.gd" id="type_Goopy"]
+[ext_resource type="Script" uid="uid://c7h81ip6qokvi" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/Mothership/ss_enemy_mothership.gd" id="type_Mothership"]
+[ext_resource type="Script" uid="uid://xoxha7lk17je" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/Ranger/ss_enemy_ranger.gd" id="type_Ranger"]
+[ext_resource type="Script" uid="uid://18bgritohr5j" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/Speed_Demon/ss_enemy_speed_demon.gd" id="type_SpeedDemon"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_warning"]
 animations = [{
@@ -71,7 +70,7 @@ ExtResource("type_Basher"): ExtResource("badge_Basher"),
 ExtResource("type_Goopy"): ExtResource("badge_Goopy"),
 ExtResource("type_Ranger"): ExtResource("badge_Ranger"),
 ExtResource("type_SpeedDemon"): ExtResource("badge_SpeedDemon"),
-ExtResource("type_Mothership"): ExtResource("badge_Mothership")
+ExtResource("type_Mothership"): ExtResource("14_b24cb")
 })
 
 [node name="Status" type="Control" parent="HUD" unique_id=992560322]
@@ -79,9 +78,9 @@ texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
 offset_left = 16.0
-offset_top = 384.0
+offset_top = 553.0
 offset_right = 316.0
-offset_bottom = 564.0
+offset_bottom = 733.0
 scale = Vector2(0.75, 0.75)
 mouse_filter = 2
 script = ExtResource("5_hud")
@@ -164,7 +163,7 @@ patch_margin_bottom = 2
 [node name="LowHealthWarning" type="AnimatedSprite2D" parent="HUD" unique_id=557862666]
 visible = false
 texture_filter = 1
-position = Vector2(652, 80)
+position = Vector2(673, 80)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_warning")
 
