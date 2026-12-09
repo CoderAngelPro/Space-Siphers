@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d243mbmuch78u"]
 
-[ext_resource type="Texture2D" uid="uid://d1c83rormugir" path="res://ImageLibrary/Enemy_Space_Carrier/ss_space_carrier_temp.png" id="1_1sx8h"]
 [ext_resource type="Script" uid="uid://c7h81ip6qokvi" path="res://Scene_Folders/Main_Game/SS_Enemies_Types/Mothership/ss_enemy_mothership.gd" id="1_xnhqo"]
+[ext_resource type="Texture2D" uid="uid://biccjjngbcfl0" path="res://ImageLibrary/Enemy_Space_Carrier/ss_MotherShip.png" id="2_83r24"]
 
 [node name="SS_Mothership" type="CharacterBody2D" unique_id=316114120]
 scale = Vector2(1.5, 1.5)
@@ -10,11 +10,10 @@ collision_mask = 4
 script = ExtResource("1_xnhqo")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1158352349]
-position = Vector2(-6, -28)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("1_1sx8h")
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_83r24")
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1088859630]
 position = Vector2(1.3333334, 12)
-scale = Vector2(1.5, 1.5)
-polygon = PackedVector2Array(-42, 36, -16, 36, -9, 40, 6, 40, 40, 28, 48, 21, 47, 14, 36, -25, 22, -38, 8, -36, -35, -22, -47, -15, -47, -3, -47, 27)
+scale = Vector2(1.3, 1.3)
+polygon = PackedVector2Array(-51.282055, 16.410257, -51.794876, 23.076923, -33.333336, 43.076923, -6.666667, 43.589745, 27.69231, 19.48718, 26.666668, 15.384617, 85.64103, -2.0512824, 85.12821, -15.384617, 27.69231, -31.282053, 29.230772, -34.35898, -4.615385, -61.025646, -31.282053, -62.051285, -51.282055, -41.025642, -52.307697, -34.35898, -66.153854, -34.35898, -72.82052, -30.256413, -72.3077, -15.897437, -67.17949, -12.3076935, -52.307697, -12.3076935, -52.307697, -5.128206, -66.153854, -5.6410265, -72.82052, -2.0512824, -73.333336, 12.820513, -65.12821, 16.410257)
